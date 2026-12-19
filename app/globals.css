@@ -3,6 +3,7 @@
 @theme {
   --color-ink: #2b2723;
   --color-walnut: #70513d;
+  --color-walnut-deep: #3b2c22;
   --color-ivory: #f8f3ea;
   --color-paper: #fffdf9;
   --color-sand: #e6d6c3;
@@ -133,7 +134,7 @@ body {
   color: var(--color-orange-deep);
 }
 .btn-dark {
-  background: var(--color-ink);
+  background: var(--color-walnut);
   color: var(--color-ivory);
 }
 .btn-dark::before {

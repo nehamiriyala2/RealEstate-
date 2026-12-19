@@ -3,11 +3,18 @@ import HomeHero from "@/components/HomeHero";
 import PlotMap from "@/components/PlotMap";
 import FeaturedSevenHills from "@/components/FeaturedSevenHills";
 import OfficeSection from "@/components/OfficeSection";
-import GalleryTeaser from "@/components/GalleryTeaser";
 import ServicesIndex from "@/components/ServicesIndex";
-import { ShowcaseBleed, ShowcaseSplit, ShowcaseOffset, ShowcaseRow } from "@/components/ProjectShowcase";
-import { Button, Counter, Heading, Reveal, ParallaxImage, ScrollWords } from "@/components/ui";
-import { stats, projects, company } from "@/lib/data";
+import Link from "next/link";
+import { Button, Heading, Reveal, ParallaxImage, StatusMark, Arrow } from "@/components/ui";
+import { projects, company } from "@/lib/data";
+
+// Homepage uses curated residential photography only (never the site gallery).
+const projectImages = {
+  "heaven-hills": { src: "/assets/heaven-hills-apartment.jpg", alt: "Contemporary apartment building with balconies" },
+  "hill-view-township": { src: "/assets/about-aerial-homes.jpg", alt: "Aerial view of a planned residential neighbourhood" },
+  "golden-farms": { src: "/assets/about-golden-field.jpg", alt: "Golden open land at sunset" },
+  "golden-farms-phase-1": { src: "/assets/landscape-field.jpg", alt: "Wide green landscape" },
+};
 
 export default function Home() {
   return (
@@ -15,31 +22,6 @@ export default function Home() {
       <HomeHero />
       <FeaturedSevenHills />
 
-      {/* Numbers: editorial row, hairline dividers, no cards */}
-      <section id="numbers" className="scroll-mt-24 bg-ivory py-16 md:py-24">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Heading text="SH Infra *in numbers*" className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
-            <Reveal delay={0.2}>
-              <p className="mt-6 max-w-xs text-stone">Established {company.founded}, and growing with every family that chooses land.</p>
-            </Reveal>
-          </div>
-          <dl className="grid grid-cols-2 lg:col-span-8">
-            {stats.map((s, i) => (
-              <Reveal
-                key={s.label}
-                delay={i * 0.08}
-                className={`flex flex-col border-line py-10 pr-6 md:py-14 ${i % 2 ? "border-l pl-6 md:pl-12" : ""} ${i > 1 ? "border-t" : ""}`}
-              >
-                <dt className="order-2 mt-3 text-stone">{s.label}</dt>
-                <dd className="display text-[clamp(2.3rem,4.4vw,4.4rem)] font-light text-orange-deep">
-                  <Counter to={s.value} suffix={s.suffix} />
-                </dd>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
-      </section>
 
       {/* About: asymmetric, two overlapping photographs */}
       <section className="bg-paper py-16 md:py-28">
@@ -94,18 +76,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Projects: each one composed differently */}
-      <section className="bg-ivory">
-        <div className="container-x pb-14 pt-8 md:pb-20">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+      {/* Featured projects: image cards */}
+      <section className="bg-paper py-16 md:py-28">
+        <div className="container-x">
+          <div className="mb-12 flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <Heading text="Featured *projects*" className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
             <Reveal delay={0.2}><Button href="/projects" variant="outline">See every project</Button></Reveal>
           </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {projects.map((p, i) => {
+              const img = projectImages[p.slug];
+              return (
+                <Reveal key={p.slug} delay={i * 0.08}>
+                  <Link href={`/projects/${p.slug}`} className="group block">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-sand">
+                      <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" quality={90} className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+                      <div className="absolute left-4 top-4"><StatusMark status={p.status} tone="light" /></div>
+                      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-ivory">
+                        <div>
+                          <h3 className="display text-3xl">{p.name}</h3>
+                          <p className="mt-1 text-sm text-ivory/80">{p.acres} acres · {p.scope}</p>
+                        </div>
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ivory/50 transition-all duration-500 group-hover:-rotate-45 group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
+                          <Arrow className="h-4 w-4" />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+          <p className="mt-6 text-xs text-stone">Photographs are illustrative and not of SH Infra project sites.</p>
         </div>
-        <ShowcaseBleed p={projects[0]} />
-        <ShowcaseSplit p={projects[1]} />
-        <ShowcaseOffset p={projects[2]} />
-        <ShowcaseRow p={projects[3]} />
       </section>
 
       {/* Full-width landscape band */}
@@ -117,8 +121,6 @@ export default function Home() {
           <p className="mt-2 text-xs text-ivory/70">Illustrative landscape photograph.</p>
         </div>
       </section>
-
-      <GalleryTeaser />
 
       <PlotMap />
 

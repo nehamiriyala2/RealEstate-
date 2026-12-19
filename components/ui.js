@@ -162,9 +162,10 @@ export function Counter({ to, suffix = "", duration = 2.4 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduce = useReducedMotion();
-  const [val, setVal] = useState(reduce ? to : 0);
+  const [val, setVal] = useState(to);
   useEffect(() => {
     if (!inView || reduce) return;
+    setVal(0);
     const c = animate(0, to, {
       duration,
       ease: EASE,
