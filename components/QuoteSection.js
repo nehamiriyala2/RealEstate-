@@ -11,8 +11,8 @@ export default function QuoteSection() {
           src={images.quote}
           alt="Wide open green land under a clear sky (illustrative photograph)"
           sizes="100vw"
-          strength={10}
-          quality={85}
+          strength={5}
+          quality={90}
           className="h-full w-full"
         />
       </div>

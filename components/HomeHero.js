@@ -28,7 +28,7 @@ export default function HomeHero() {
             alt="Open farmland and land at golden hour (illustrative photograph)"
             fill
             priority
-            quality={85}
+            quality={90}
             sizes="100vw"
             className="object-cover"
           />
@@ -48,7 +48,7 @@ export default function HomeHero() {
           transition={{ duration: 1.5, delay: 0.9, ease: EASE }}
           className="relative aspect-[3/4] overflow-hidden rounded-2xl border-[6px] border-paper/90 shadow-2xl"
         >
-          <SafeImage src={images.heroCard1} alt="" fill sizes="250px" quality={85} className="object-cover" />
+          <SafeImage src={images.heroCard1} alt="" fill sizes="250px" quality={90} className="object-cover" />
         </motion.div>
       </motion.div>
       <motion.div
@@ -62,7 +62,7 @@ export default function HomeHero() {
           transition={{ duration: 1.5, delay: 1.1, ease: EASE }}
           className="relative aspect-[4/3] overflow-hidden rounded-2xl border-[6px] border-paper/90 shadow-2xl"
         >
-          <SafeImage src={images.heroCard2} alt="" fill sizes="300px" quality={85} className="object-cover" />
+          <SafeImage src={images.heroCard2} alt="" fill sizes="300px" quality={90} className="object-cover" />
         </motion.div>
       </motion.div>
 

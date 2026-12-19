@@ -55,16 +55,16 @@ export default function FeaturedHeavenHills() {
           >
             <motion.div
               aria-hidden="true"
-              className="absolute -left-4 -top-4 hidden h-full w-full rounded-3xl border border-gold/70 md:block"
+              className="absolute -left-4 -top-4 hidden h-full w-full rounded-2xl border border-gold/70 md:block"
               style={{ y: reduce ? 0 : frameY }}
             />
-            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-sand">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl lg:aspect-auto lg:min-h-[70vh] bg-sand">
               <motion.div className="absolute inset-[-6%]" style={{ y: reduce ? 0 : y }}>
                 <SafeImage
                   src={images.heavenHills}
                   alt="Apartment buildings with landscaped gardens at golden hour (illustrative photograph)"
                   fill
-                  quality={85}
+                  quality={90}
                   sizes="(min-width:1280px) 740px, (min-width:1024px) 58vw, 100vw"
                   className="object-cover"
                 />

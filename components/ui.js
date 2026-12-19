@@ -105,7 +105,7 @@ export function ParallaxImage({
   sizes = "(min-width:1024px) 50vw, 100vw",
   priority = false,
   strength = 6,
-  quality = 85,
+  quality = 90,
   position = "center",
 }) {
   const ref = useRef(null);

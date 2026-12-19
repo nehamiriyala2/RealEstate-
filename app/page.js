@@ -47,12 +47,12 @@ export default function Home() {
       <section className="section-pad bg-ivory">
         <div className="container-x grid items-center gap-16 lg:grid-cols-12 lg:gap-24">
           <div className="relative lg:col-span-6">
-            <SlideIn from="left" className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-sand">
+            <SlideIn from="left" className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-sand lg:min-h-[70vh]">
               <SafeImage
                 src={images.aboutFamily}
                 alt="Aerial view of homes and gardens along a tree-lined road (illustrative photograph)"
                 fill
-                quality={85}
+                quality={90}
                 sizes="(min-width:1280px) 600px, (min-width:1024px) 46vw, 100vw"
                 className="object-cover"
               />

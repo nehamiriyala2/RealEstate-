@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
@@ -47,11 +47,10 @@ export default function ImageCarousel({ images, onOpen, className = "" }) {
                 aria-label={`Open photo ${i + 1} of ${images.length} full screen: ${g.alt}`}
                 className="relative block aspect-video w-full cursor-zoom-in overflow-hidden bg-sand"
               >
-                <Image
+                <SafeImage
                   src={g.src}
                   alt={g.alt}
                   fill
-                  priority={i === 0}
                   sizes="(min-width:1280px) 920px, (min-width:768px) 72vw, 82vw"
                   quality={90}
                   className="object-cover"

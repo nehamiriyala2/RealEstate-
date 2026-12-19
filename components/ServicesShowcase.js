@@ -28,7 +28,7 @@ export default function ServicesShowcase() {
                 alt={s.alt}
                 fill
                 sizes="(min-width:1024px) 58vw, 100vw"
-                quality={85}
+                quality={90}
                 className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.06]"
               />
             </motion.div>
