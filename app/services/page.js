@@ -11,7 +11,7 @@ export default function Services() {
         intro="Four ways we help families own land, from a first plot to a DTCP-approved layout."
       />
 
-      <section className="py-20 md:py-32">
+      <section className="py-20 md:py-20">
         <div className="space-y-24 md:space-y-44">
           {services.map((s, i) => {
             const even = i % 2 === 0;
@@ -27,7 +27,7 @@ export default function Services() {
                   />
                 </div>
                 <div className={`lg:col-span-4 ${even ? "lg:col-start-9" : "lg:order-1 lg:col-start-1"}`}>
-                  <Heading as="h2" text={s.title} className="text-[clamp(2.6rem,4.8vw,4.6rem)]" />
+                  <Heading as="h2" text={s.title} className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
                   <Reveal delay={0.15}>
                     <p className="mt-6 max-w-md text-lg text-stone">{s.text}</p>
                     <div className="mt-8"><Button href="/projects" variant="outline">See projects</Button></div>
@@ -36,15 +36,6 @@ export default function Services() {
               </article>
             );
           })}
-        </div>
-      </section>
-
-      <section className="bg-forest py-24 text-ivory md:py-36">
-        <div className="container-x grid items-end gap-10 lg:grid-cols-12">
-          <Heading text="Ready to see *a layout in person?*" className="text-[clamp(2.6rem,5.6vw,5.4rem)] lg:col-span-8" />
-          <Reveal className="lg:col-span-4 lg:text-right">
-            <Button href="#contact" variant="primary">Contact us</Button>
-          </Reveal>
         </div>
       </section>
     </>

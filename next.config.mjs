@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lets a production build run beside `next dev` without sharing the .next folder.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
     qualities: [75, 90],
     formats: ["image/avif", "image/webp"],

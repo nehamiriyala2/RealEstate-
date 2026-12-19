@@ -35,7 +35,7 @@ export default function ProjectIndex() {
             aria-pressed={f === s}
             onClick={() => setF(s)}
             className={`link-underline pb-1 text-lg transition-colors ${
-              f === s ? "text-forest [background-size:100%_1px]" : "text-stone hover:text-forest"
+              f === s ? "text-orange-deep [background-size:100%_1px]" : "text-stone hover:text-orange-deep"
             }`}
           >
             {s} <sup className="text-xs">{count(s)}</sup>
@@ -57,21 +57,21 @@ export default function ProjectIndex() {
               onMouseEnter={() => setHover(p.slug)}
               onMouseLeave={() => setHover(null)}
             >
-              <Link href={`/projects/${p.slug}`} className="group block py-8 md:py-12">
-                <div className="relative mb-6 aspect-video overflow-hidden bg-sand lg:hidden">
+              <Link href={`/projects/${p.slug}`} className="group block py-6 md:py-8">
+                <div className="relative mb-4 aspect-video overflow-hidden bg-sand lg:hidden">
                   <Image src={p.image} alt={p.imageAlt} fill sizes="100vw" quality={90} className="object-cover" />
                 </div>
                 <div className="grid items-center gap-3 lg:grid-cols-12">
                   <StatusMark status={p.status} className="lg:col-span-2" />
-                  <h2 className="display text-[clamp(2.8rem,7.4vw,7.2rem)] transition-all duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-5 group-hover:italic lg:col-span-6">
+                  <h2 className="display text-[clamp(2.3rem,4.4vw,4.4rem)] transition-all duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-5 group-hover:italic lg:col-span-6">
                     {p.name}
                   </h2>
                   <div className="text-stone lg:col-span-3">
-                    <p><span className="display text-3xl text-forest">{p.acres}</span> acres</p>
+                    <p><span className="display text-3xl text-orange-deep">{p.acres}</span> acres</p>
                     <p className="text-sm">{p.scope}</p>
                   </div>
                   <span className="hidden justify-self-end lg:col-span-1 lg:block">
-                    <span className="grid h-14 w-14 place-items-center rounded-full border border-forest/25 transition-all duration-500 group-hover:-rotate-45 group-hover:border-gold group-hover:bg-gold">
+                    <span className="grid h-14 w-14 place-items-center rounded-full border border-walnut/25 transition-all duration-500 group-hover:-rotate-45 group-hover:border-gold group-hover:bg-gold">
                       <Arrow className="h-5 w-5" />
                     </span>
                   </span>
@@ -96,7 +96,7 @@ export default function ProjectIndex() {
                     animate={{ opacity: 1, scale: 1, clipPath: "inset(0 0 0% 0)" }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative aspect-video w-[340px] overflow-hidden bg-sand shadow-[0_30px_60px_-25px_rgba(20,42,30,0.55)]"
+                    className="relative aspect-video w-[340px] overflow-hidden bg-sand shadow-[0_30px_60px_-25px_rgba(48,44,40,0.45)]"
                   >
                     <Image src={p.image} alt="" fill sizes="340px" quality={90} className="object-cover" />
                   </motion.div>

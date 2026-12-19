@@ -29,7 +29,7 @@ export default function ServicesIndex() {
                 <span>
                   <span
                     className={`display block text-[clamp(2rem,4vw,3.6rem)] transition-all duration-700 ${
-                      on ? "translate-x-3 text-forest" : "text-charcoal/55"
+                      on ? "translate-x-3 text-orange-deep" : "text-charcoal/55"
                     }`}
                   >
                     {s.title}
@@ -40,14 +40,14 @@ export default function ServicesIndex() {
                     }`}
                   >
                     <span className="overflow-hidden">
-                      <span className="mt-4 block max-w-lg translate-x-3 text-stone">{s.text}</span>
+                      <span className="mt-4 block max-w-lg pl-3 pr-6 text-stone">{s.text}</span>
                     </span>
                   </span>
                 </span>
                 <span
                   aria-hidden="true"
                   className={`mt-3 grid h-11 w-11 shrink-0 place-items-center rounded-full border transition-all duration-500 ${
-                    on ? "border-gold bg-gold text-forest-deep" : "border-line text-charcoal/50"
+                    on ? "border-orange bg-orange text-white" : "border-line text-charcoal/50"
                   }`}
                 >
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">

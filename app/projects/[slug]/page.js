@@ -26,17 +26,17 @@ export default async function ProjectPage({ params }) {
     ["Client", p.client],
     ["Approval", p.approval || "Approval details shared on enquiry"],
     ["Location", p.location || "Shared on enquiry"],
-    ["Number of plots", p.plots || "Shared on enquiry"],
+    [p.illustrative ? "Number of units" : "Number of plots", p.plots || "Shared on enquiry"],
   ];
 
   return (
     <>
       <section className="container-x pt-10 md:pt-14">
-        <Link href="/projects" className="link-underline inline-flex items-center gap-2 pb-0.5 text-sm text-stone hover:text-forest">
+        <Link href="/projects" className="link-underline inline-flex items-center gap-2 pb-0.5 text-sm text-stone hover:text-orange-deep">
           <Arrow className="h-4 w-4 rotate-180" /> All projects
         </Link>
         <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <Heading as="h1" text={p.name} className="text-[clamp(3.4rem,10vw,9.6rem)] lg:col-span-9" delay={0.1} />
+          <Heading as="h1" text={p.name} className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:col-span-9" delay={0.1} />
           <Reveal delay={0.5} className="lg:col-span-3 lg:pb-4 lg:text-right">
             <StatusMark status={p.status} />
           </Reveal>
@@ -59,15 +59,15 @@ export default async function ProjectPage({ params }) {
           {facts.map(([k, v]) => (
             <div key={k} className="border-t border-line py-4 last:border-b">
               <dt className="text-sm text-stone">{k}</dt>
-              <dd className={`mt-0.5 ${k === "Area" ? "display text-5xl text-forest" : "text-lg"}`}>{v}</dd>
+              <dd className={`mt-0.5 ${k === "Area" ? "display text-5xl text-orange-deep" : "text-lg"}`}>{v}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       {/* Overview, built only from confirmed facts */}
-      <section className="container-x grid gap-10 py-16 md:py-24 lg:grid-cols-12">
-        <Heading text="Overview" className="text-[clamp(2.6rem,4.6vw,4.4rem)] lg:col-span-4" />
+      <section className="container-x grid gap-10 py-16 md:py-16 lg:grid-cols-12">
+        <Heading text="Overview" className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:col-span-4" />
         <Reveal className="max-w-2xl space-y-5 text-xl leading-[1.7] text-charcoal/85 lg:col-span-7 lg:col-start-6">
           <p>
             {p.name} is a {p.acres}-acre {p.scope.toLowerCase().replace("dtcp", "DTCP")} by {company.short}.
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }) {
           </p>
           {p.approval && <p>The layout is a {p.approval}.</p>}
           <p className="text-base text-stone">
-            Plot sizes, pricing and availability change as the project progresses. Speak to our team for the latest.
+            {p.illustrative ? "Unit details, pricing and availability" : "Plot sizes, pricing and availability"} change as the project progresses. Speak to our team for the latest.
           </p>
         </Reveal>
       </section>
@@ -83,10 +83,10 @@ export default async function ProjectPage({ params }) {
       {p.amenities.length > 0 && (
         <section className="bg-sand py-20 md:py-28">
           <div className="container-x grid gap-10 lg:grid-cols-12">
-            <Heading text="Amenities" className="text-[clamp(2.6rem,4.6vw,4.4rem)] lg:col-span-4" />
+            <Heading text="Amenities" className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:col-span-4" />
             <ul className="lg:col-span-7 lg:col-start-6">
               {p.amenities.map((a) => (
-                <li key={a} className="border-t border-forest/15 py-4 text-lg last:border-b">{a}</li>
+                <li key={a} className="border-t border-walnut/15 py-4 text-lg last:border-b">{a}</li>
               ))}
             </ul>
           </div>
@@ -96,8 +96,8 @@ export default async function ProjectPage({ params }) {
       {/* Staggered photographs from the gallery */}
       <section className="container-x py-16 md:py-28">
         <div className="mb-10 flex items-end justify-between gap-6">
-          <Heading text="Site *photographs*" className="text-[clamp(2.6rem,4.6vw,4.4rem)]" />
-          <Link href="/gallery" className="link-underline hidden pb-0.5 text-forest md:block">Open the full gallery</Link>
+          <Heading text={p.illustrative ? "Architecture *and interiors*" : "Site *photographs*"} className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+          {!p.illustrative && <Link href="/gallery" className="link-underline hidden pb-0.5 text-orange-deep md:block">Open the full gallery</Link>}
         </div>
         <div className="grid items-start gap-5 md:grid-cols-12">
           {p.photos.map((src, k) => (
@@ -119,15 +119,17 @@ export default async function ProjectPage({ params }) {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-sm text-stone">Photographs from the SH Infra site gallery.</p>
+        <p className="mt-6 text-sm text-stone">
+          {p.illustrative ? "Illustrative architectural photography, not final project renders." : "Photographs from the SH Infra site gallery."}
+        </p>
       </section>
 
       {/* Enquiry */}
-      <section className="bg-forest py-24 text-ivory md:py-32">
+      <section className="bg-orange py-16 text-white md:py-20">
         <div className="container-x grid items-end gap-10 lg:grid-cols-12">
-          <Heading text={`Interested in *${p.name}?*`} className="text-[clamp(2.6rem,5.6vw,5.4rem)] lg:col-span-8" />
+          <Heading text={`Interested in *${p.name}?*`} className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:col-span-8" />
           <Reveal className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <Button href="#contact" variant="primary">Make an enquiry</Button>
+            <Button href="#contact" variant="dark">Make an enquiry</Button>
           </Reveal>
         </div>
       </section>
@@ -136,11 +138,11 @@ export default async function ProjectPage({ params }) {
         <div className="container-x flex items-center justify-between gap-6">
           <div>
             <p className="text-sm text-stone">Next project</p>
-            <p className="display mt-2 text-[clamp(2.6rem,7vw,6.4rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4 group-hover:italic">
+            <p className="display mt-2 text-[clamp(2.3rem,4.4vw,4.4rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4 group-hover:italic">
               {next.name}
             </p>
           </div>
-          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-forest/25 transition-all duration-500 group-hover:-rotate-45 group-hover:border-gold group-hover:bg-gold">
+          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-walnut/25 transition-all duration-500 group-hover:-rotate-45 group-hover:border-gold group-hover:bg-gold">
             <Arrow className="h-6 w-6" />
           </span>
         </div>

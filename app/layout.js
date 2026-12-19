@@ -1,4 +1,4 @@
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
@@ -12,7 +12,7 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   display: "swap",
 });
-const dm = DM_Sans({ subsets: ["latin"], variable: "--font-dm", display: "swap" });
+const dm = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 export const metadata = {
   title: {
@@ -24,7 +24,7 @@ export const metadata = {
   icons: { icon: "/logo.png" },
 };
 
-export const viewport = { width: "device-width", initialScale: 1, themeColor: "#1f3a2b" };
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f3ea" };
 
 export default function RootLayout({ children }) {
   return (
@@ -32,7 +32,7 @@ export default function RootLayout({ children }) {
       <body>
         <a
           href="#main"
-          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-gold px-5 py-3 font-medium text-forest-deep focus:translate-y-0"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-orange px-5 py-3 font-medium text-white focus:translate-y-0"
         >
           Skip to main content
         </a>

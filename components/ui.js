@@ -48,7 +48,7 @@ export function Button({ href, variant = "primary", children, className = "", ..
  * Headline with a masked word-by-word reveal.
  * Wrap words in *asterisks* to set them in italic: "Every common person deserves *a piece of land.*"
  */
-export function Heading({ as: Tag = "h2", text, className = "", delay = 0 }) {
+export function Heading({ as: Tag = "h2", text, className = "", delay = 0, dropcap = false }) {
   const plain = text.replace(/\*/g, "");
   const words = text
     .split(/(\*[^*]+\*)/)
@@ -61,8 +61,25 @@ export function Heading({ as: Tag = "h2", text, className = "", delay = 0 }) {
         .filter(Boolean)
         .map((w) => ({ w, italic }));
     });
+  // Oversized decorative first letter: floats left across two lines, the rest of the word follows it.
+  let cap = null;
+  if (dropcap && words.length) {
+    cap = words[0].w[0];
+    words[0] = { ...words[0], w: words[0].w.slice(1) };
+  }
   return (
     <Tag className={`display ${className}`} aria-label={plain}>
+      {cap && (
+        <motion.span
+          aria-hidden="true"
+          className="float-left mr-[0.06em] mt-[0.02em] block text-[2.5em] font-medium italic leading-[0.74] text-orange"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, delay, ease: EASE }}
+        >
+          {cap}
+        </motion.span>
+      )}
       {words.map(({ w, italic }, i) => (
         <span
           key={i}
@@ -196,8 +213,8 @@ export function StatusMark({ status, tone = "dark", className = "" }) {
     <span className={`inline-flex items-center gap-2.5 text-sm font-medium ${text} ${className}`}>
       {live ? (
         <span className="relative grid h-2.5 w-2.5 place-items-center" aria-hidden="true">
-          <span className="pulse-ring absolute inset-0 rounded-full bg-gold" />
-          <span className="relative h-2.5 w-2.5 rounded-full bg-gold" />
+          <span className="pulse-ring absolute inset-0 rounded-full bg-orange" />
+          <span className="relative h-2.5 w-2.5 rounded-full bg-orange" />
         </span>
       ) : (
         <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gold">
@@ -213,12 +230,12 @@ export function StatusMark({ status, tone = "dark", className = "" }) {
 /** Opening block for inner pages: big headline, supporting copy, hairline. Image is supplied by each page. */
 export function PageIntro({ title, intro, className = "" }) {
   return (
-    <section className={`container-x pt-16 md:pt-24 ${className}`}>
+    <section className={`container-x pt-10 md:pt-14 ${className}`}>
       <div className="grid gap-10 md:grid-cols-12 md:items-end">
         <Heading
           as="h1"
           text={title}
-          className="text-[clamp(3.2rem,9vw,8.5rem)] md:col-span-8"
+          className="text-[clamp(2.3rem,4.4vw,4.4rem)] md:col-span-8"
           delay={0.1}
         />
         <Reveal className="md:col-span-4 md:pb-3" delay={0.5}>

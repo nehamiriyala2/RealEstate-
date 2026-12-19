@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { PageIntro, ParallaxImage, Reveal, Heading, Counter, Button } from "@/components/ui";
-import { company, photo, IMG } from "@/lib/data";
+import { company } from "@/lib/data";
 
 export const metadata = { title: "About" };
 
@@ -28,7 +28,7 @@ export default function About() {
       />
 
       {/* Story: sticky photograph beside flowing text */}
-      <section className="container-x grid gap-14 py-20 md:py-32 lg:grid-cols-12">
+      <section className="container-x grid gap-14 py-20 md:py-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <ParallaxImage
@@ -42,7 +42,7 @@ export default function About() {
           </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          <Heading text="Our *story*" className="text-[clamp(2.8rem,5vw,4.8rem)]" />
+          <Heading text="Our *story*" className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
           <div className="mt-10 space-y-6 text-xl leading-[1.7] text-charcoal/85">
             <Reveal>
               <p>
@@ -56,13 +56,13 @@ export default function About() {
                 sold more than 500 plots, helping hundreds of families take a step towards owning their dream land.
               </p>
             </Reveal>
-            <Reveal><p className="display text-3xl text-forest">{company.tagline}</p></Reveal>
+            <Reveal><p className="display text-3xl text-orange-deep">{company.tagline}</p></Reveal>
           </div>
           <dl className="mt-14 grid grid-cols-3 border-t border-line">
             {[["500", "+", "Plots sold"], ["4", "", "Projects"], ["64", "", "Acres"]].map(([v, s, l], i) => (
               <div key={l} className={`flex flex-col py-8 ${i ? "border-l border-line pl-6" : ""}`}>
                 <dt className="order-2 text-sm text-stone">{l}</dt>
-                <dd className="display text-[clamp(2.6rem,5vw,4.4rem)] text-forest"><Counter to={Number(v)} suffix={s} /></dd>
+                <dd className="display text-[clamp(2.3rem,4.4vw,4.4rem)] text-orange-deep"><Counter to={Number(v)} suffix={s} /></dd>
               </div>
             ))}
           </dl>
@@ -70,16 +70,16 @@ export default function About() {
       </section>
 
       {/* Chairman: dark editorial spread */}
-      <section className="bg-forest text-ivory">
-        <div className="container-x grid gap-14 py-24 md:py-36 lg:grid-cols-12">
+      <section className="bg-sand text-charcoal">
+        <div className="container-x grid gap-14 py-16 md:py-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Heading text="A message from *the Chairman*" className="text-[clamp(2.8rem,5vw,4.8rem)]" />
-            <div className="mt-10 border-l border-gold pl-6">
+            <Heading text="A message from *the Chairman*" className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+            <div className="mt-10 border-l border-orange pl-6">
               <p className="display text-3xl">{company.chairman}</p>
-              <p className="text-ivory/65">Chairman</p>
+              <p className="text-charcoal/65">Chairman</p>
             </div>
           </div>
-          <Reveal className="max-w-2xl space-y-6 text-xl leading-[1.7] text-ivory/85 lg:col-span-6 lg:col-start-7">
+          <Reveal className="max-w-2xl space-y-6 text-xl leading-[1.7] text-charcoal/85 lg:col-span-6 lg:col-start-7">
             <p>
               At {company.name}, we believe that owning a piece of land should not be a dream limited to the wealthy, but
               an opportunity for every common person.
@@ -92,19 +92,19 @@ export default function About() {
               We are committed to creating opportunities for every family to own land, secure their future and grow with
               confidence through transparent practices and responsible development.
             </p>
-            <p className="display text-4xl text-gold md:text-5xl">Every common person deserves a piece of land.</p>
+            <p className="display text-4xl text-orange-deep md:text-5xl">Every common person deserves a piece of land.</p>
           </Reveal>
         </div>
       </section>
 
       {/* Vision and mission: typographic spreads, no boxes */}
-      <section className="bg-paper py-24 md:py-40">
+      <section className="bg-paper py-16 md:py-28">
         <div className="container-x space-y-28 md:space-y-44">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Heading text="Our *vision*" className="text-[clamp(3rem,7vw,6.4rem)]" />
+              <Heading text="Our *vision*" className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
               <Reveal delay={0.1}>
-                <p className="display mt-8 max-w-xl text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-forest">
+                <p className="display mt-8 max-w-xl text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-orange-deep">
                   Making land ownership a reality for everyone.
                 </p>
                 <p className="mt-6 max-w-lg text-stone">
@@ -125,19 +125,19 @@ export default function About() {
 
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6 lg:col-start-7 lg:text-right">
-              <Heading text="Our *mission*" className="text-[clamp(3rem,7vw,6.4rem)] lg:flex lg:flex-wrap lg:justify-end" />
+              <Heading text="Our *mission*" className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:flex lg:flex-wrap lg:justify-end" />
             </div>
             <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
               <ParallaxImage
-                src={photo(IMG.field, 1400)}
-                alt="Farmland under a setting sun"
+                src="/assets/architecture-detail.jpg"
+                alt="Contemporary house with timber and glass facade (illustrative)"
                 sizes="(min-width:1024px) 40vw, 100vw"
                 className="aspect-[4/3] w-full"
                 strength={5}
               />
             </div>
             <Reveal className="space-y-5 text-lg leading-[1.7] text-stone lg:col-span-6 lg:col-start-7">
-              <p className="display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-forest">
+              <p className="display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-orange-deep">
                 Quality open plot ventures at affordable prices.
               </p>
               <p>
@@ -155,16 +155,16 @@ export default function About() {
       </section>
 
       {/* Goals 2030 */}
-      <section className="bg-sand py-24 md:py-36">
+      <section className="bg-sand py-16 md:py-24">
         <div className="container-x">
-          <Heading text="Where we want to be by *December 2030*" className="max-w-4xl text-[clamp(2.8rem,5.4vw,5.2rem)]" />
-          <div className="mt-16 grid gap-px bg-forest/15 md:grid-cols-2">
+          <Heading text="Where we want to be by *December 2030*" className="max-w-4xl text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+          <div className="mt-10 grid gap-px bg-walnut/15 md:grid-cols-2">
             {[
               [2000, "Associates", "A strong marketing network across emerging destinations."],
               [500, "Acres", "Our target land bank."],
             ].map(([n, l, d]) => (
               <Reveal key={l} className="bg-sand py-10 md:px-10 md:py-14 md:first:pl-0">
-                <p className="display text-[clamp(5rem,12vw,10rem)] font-light leading-none text-forest">
+                <p className="display text-[clamp(2.3rem,4.4vw,4.4rem)] font-light leading-none text-orange-deep">
                   <Counter to={n} suffix="+" />
                 </p>
                 <p className="mt-5 text-xl font-medium">{l}</p>
@@ -176,9 +176,9 @@ export default function About() {
       </section>
 
       {/* Registrations */}
-      <section className="bg-ivory py-24 md:py-36">
+      <section className="bg-ivory py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-12">
-          <Heading text="Registrations *and certifications*" className="text-[clamp(2.6rem,4.6vw,4.4rem)] lg:col-span-5" />
+          <Heading text="Registrations *and certifications*" className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:col-span-5" />
           <dl className="lg:col-span-6 lg:col-start-7">
             {registrations.map(([k, v]) => (
               <div key={k} className="grid gap-1 border-t border-line py-6 last:border-b md:grid-cols-3 md:gap-6">

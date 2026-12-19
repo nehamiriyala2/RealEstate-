@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #1f3a2b;
-  --color-forest-deep: #142a1e;
-  --color-forest-soft: #2c4d3a;
-  --color-ivory: #f7f3ea;
-  --color-paper: #fbf9f4;
-  --color-sand: #e9e1cf;
-  --color-gold: #b8975f;
-  --color-gold-deep: #7a5f33;
-  --color-charcoal: #23221f;
-  --color-stone: #66625a;
-  --color-line: #d9d1bd;
+  --color-ink: #2b2723;
+  --color-walnut: #70513d;
+  --color-ivory: #f8f3ea;
+  --color-paper: #fffdf9;
+  --color-sand: #e6d6c3;
+  --color-orange: #c45a25;
+  --color-orange-deep: #a9431b;
+  --color-cream: #f2e9dc;
+  --color-gold: #c5a36a;
+  --color-gold-deep: #8f6f3a;
+  --color-charcoal: #302c28;
+  --color-stone: #6b5f55;
+  --color-line: #dccfbb;
+  /* Legacy names kept only so the untouched Gallery page keeps working; they resolve to the warm palette. */
+  --color-forest: var(--color-orange-deep);
+  --color-forest-deep: var(--color-ink);
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-dm), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -40,7 +45,7 @@ body {
 
 ::selection {
   background: var(--color-gold);
-  color: var(--color-forest-deep);
+  color: var(--color-ink);
 }
 
 :focus-visible {
@@ -110,40 +115,40 @@ body {
   transform: rotate(-45deg);
 }
 .btn-primary {
-  background: var(--color-gold);
-  color: var(--color-forest-deep);
+  background: var(--color-orange);
+  color: #fff;
 }
 .btn-primary::before {
-  background: var(--color-forest-deep);
+  background: var(--color-orange-deep);
 }
 .btn-primary:hover {
-  color: var(--color-ivory);
+  color: #fff;
 }
 .btn-primary .btn-icon {
-  background: var(--color-forest-deep);
-  color: var(--color-ivory);
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
 }
 .btn-primary:hover .btn-icon {
-  background: var(--color-gold);
-  color: var(--color-forest-deep);
+  background: #fff;
+  color: var(--color-orange-deep);
 }
 .btn-dark {
-  background: var(--color-forest);
+  background: var(--color-ink);
   color: var(--color-ivory);
 }
 .btn-dark::before {
-  background: var(--color-gold);
+  background: var(--color-orange);
 }
 .btn-dark:hover {
-  color: var(--color-forest-deep);
+  color: #fff;
 }
 .btn-dark .btn-icon {
-  background: var(--color-gold);
-  color: var(--color-forest-deep);
+  background: var(--color-orange);
+  color: #fff;
 }
 .btn-dark:hover .btn-icon {
-  background: var(--color-forest-deep);
-  color: var(--color-ivory);
+  background: #fff;
+  color: var(--color-orange-deep);
 }
 .btn-outline {
   border: 1px solid var(--color-charcoal);
@@ -161,7 +166,7 @@ body {
 }
 .btn-outline:hover .btn-icon {
   background: var(--color-gold);
-  color: var(--color-forest-deep);
+  color: var(--color-ink);
 }
 .btn-ghost {
   border: 1px solid rgba(247, 243, 234, 0.5);
@@ -171,13 +176,13 @@ body {
   background: var(--color-ivory);
 }
 .btn-ghost:hover {
-  color: var(--color-forest-deep);
+  color: var(--color-ink);
 }
 .btn-ghost .btn-icon {
   background: rgba(247, 243, 234, 0.14);
 }
 .btn-ghost:hover .btn-icon {
-  background: var(--color-forest-deep);
+  background: var(--color-ink);
   color: var(--color-ivory);
 }
 
