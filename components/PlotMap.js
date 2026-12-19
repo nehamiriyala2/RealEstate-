@@ -44,7 +44,7 @@ export default function PlotMap() {
   const sold = Math.round(p * 500);
 
   return (
-    <section ref={ref} className="relative h-[320vh] bg-moss text-white" aria-label="Our plots, from survey to sold">
+    <section ref={ref} className="relative h-[320vh] bg-forest-deep text-ivory" aria-label="Our plots, from survey to sold">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         {/* faint survey grid */}
         <div
@@ -58,19 +58,19 @@ export default function PlotMap() {
         />
         <div className="container-x relative grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <h2 className="display text-[clamp(2rem,4vw,3.4rem)]">
+            <h2 className="display text-[clamp(2.4rem,4.6vw,4.4rem)]">
               Raw acres become numbered plots with a name on each one.
             </h2>
-            <p className="mt-6 max-w-md leading-relaxed text-white/70">
+            <p className="mt-6 max-w-md leading-relaxed text-ivory/70">
               Scroll to watch a layout fill. Across our projects, more than 500 plots have found owners, and families
               keep joining.
             </p>
             <div className="mt-10 flex items-end gap-4">
-              <span className="display text-[clamp(4rem,10vw,7.5rem)] tabular-nums leading-none text-saffron">
+              <span className="display text-[clamp(4rem,10vw,7.5rem)] tabular-nums leading-none text-gold">
                 {sold}
                 {p >= 0.995 ? "+" : ""}
               </span>
-              <span className="pb-3 text-white/70">plots sold</span>
+              <span className="pb-3 text-ivory/70">plots sold</span>
             </div>
           </div>
 
@@ -91,8 +91,8 @@ export default function PlotMap() {
                   width={pl.w}
                   height={pl.h}
                   rx="2"
-                  fill={on ? "#ef8a1a" : "rgba(255,255,255,0.02)"}
-                  stroke={on ? "#ef8a1a" : "rgba(255,255,255,0.22)"}
+                  fill={on ? "#b8975f" : "rgba(255,255,255,0.02)"}
+                  stroke={on ? "#b8975f" : "rgba(255,255,255,0.22)"}
                   strokeWidth="1"
                   style={{ transition: "fill 0.45s ease, stroke 0.45s ease" }}
                 />

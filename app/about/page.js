@@ -1,166 +1,195 @@
-import { PageHero, ParallaxImage, Reveal, Counter, Button } from "@/components/ui";
+import Image from "next/image";
+import { PageIntro, ParallaxImage, Reveal, Heading, Counter, Button } from "@/components/ui";
 import { company, photo, IMG } from "@/lib/data";
 
-export const metadata = { title: "About us" };
+export const metadata = { title: "About" };
 
-const credentials = [
-  { title: "Private limited company", text: `${company.name}, established ${company.founded}.` },
-  { title: "DTCP-approved layouts", text: "Plots offered in DTCP-approved layouts wherever applicable, including Hill View Township." },
-  { title: "Registered office", text: company.address.join(", ") + "." },
+const vision = [
+  "Affordable land opportunities for every budget",
+  "Strategically selected locations with future growth potential",
+  "Quality and thoughtfully planned open plot developments",
+  "Building trust and long-term customer relationships",
+  "Expanding our presence across emerging growth destinations",
+];
+
+const registrations = [
+  ["Company", `${company.name}, a private limited company`],
+  ["Established", company.founded],
+  ["Registered office", company.address.join(", ")],
+  ["Layout approval", "DTCP-approved layouts wherever applicable, including Hill View Township"],
 ];
 
 export default function About() {
   return (
     <>
-      <PageHero
-        title="Land, made within reach."
+      <PageIntro
+        title="Land, made *within reach.*"
         intro="SH Infra Projects began with one belief: affordable land ownership should be possible for every common person."
-        img={photo(IMG.hills, 2200)}
-        alt="Green hills under morning cloud"
       />
 
-      {/* Story */}
-      <section className="bg-white py-24 md:py-36">
-        <div className="container-x grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
-          <ParallaxImage
-            src={photo(IMG.aerialHomes, 1400)}
-            alt="Aerial view of a planned residential community"
-            className="aspect-[4/5] rounded-[1.75rem]"
-          />
-          <div className="flex flex-col justify-center">
-            <h2 className="display text-[clamp(2.2rem,4.6vw,4rem)]">Our story</h2>
-            <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-stone">
+      {/* Story: sticky photograph beside flowing text */}
+      <section className="container-x grid gap-14 py-20 md:py-32 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32">
+            <ParallaxImage
+              src="/gallery/site-14.jpg"
+              alt="Long layout road lined with kerbs and young trees"
+              sizes="(min-width:1024px) 40vw, 100vw"
+              className="aspect-video w-full"
+              strength={3}
+            />
+            <p className="mt-3 text-sm text-stone">One of our layout roads, lined with young trees.</p>
+          </div>
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <Heading text="Our *story*" className="text-[clamp(2.8rem,5vw,4.8rem)]" />
+          <div className="mt-10 space-y-6 text-xl leading-[1.7] text-charcoal/85">
+            <Reveal>
               <p>
-                {company.name} was established in {company.founded} to make affordable land ownership possible for
-                every common person.
+                {company.name} was established in {company.founded} to make affordable land ownership possible for every
+                common person.
               </p>
+            </Reveal>
+            <Reveal>
               <p>
-                With the trust of our customers and the support of a dedicated team, we have launched four projects
-                and sold more than 500 plots, helping hundreds of families take a step towards owning their dream land.
+                With the trust of our customers and the support of a dedicated team, we have launched four projects and
+                sold more than 500 plots, helping hundreds of families take a step towards owning their dream land.
               </p>
-              <p>{company.tagline}</p>
+            </Reveal>
+            <Reveal><p className="display text-3xl text-forest">{company.tagline}</p></Reveal>
+          </div>
+          <dl className="mt-14 grid grid-cols-3 border-t border-line">
+            {[["500", "+", "Plots sold"], ["4", "", "Projects"], ["64", "", "Acres"]].map(([v, s, l], i) => (
+              <div key={l} className={`flex flex-col py-8 ${i ? "border-l border-line pl-6" : ""}`}>
+                <dt className="order-2 text-sm text-stone">{l}</dt>
+                <dd className="display text-[clamp(2.6rem,5vw,4.4rem)] text-forest"><Counter to={Number(v)} suffix={s} /></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Chairman: dark editorial spread */}
+      <section className="bg-forest text-ivory">
+        <div className="container-x grid gap-14 py-24 md:py-36 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Heading text="A message from *the Chairman*" className="text-[clamp(2.8rem,5vw,4.8rem)]" />
+            <div className="mt-10 border-l border-gold pl-6">
+              <p className="display text-3xl">{company.chairman}</p>
+              <p className="text-ivory/65">Chairman</p>
             </div>
-            <dl className="mt-12 grid grid-cols-3 gap-6 border-t border-line pt-8">
-              {[["500", "+", "Plots sold"], ["4", "", "Projects"], ["64", "", "Acres"]].map(([v, s, l]) => (
-                <div key={l}>
-                  <dt className="sr-only">{l}</dt>
-                  <dd className="display text-5xl"><Counter to={Number(v)} suffix={s} /></dd>
-                  <p className="mt-1 text-sm text-stone">{l}</p>
-                </div>
+          </div>
+          <Reveal className="max-w-2xl space-y-6 text-xl leading-[1.7] text-ivory/85 lg:col-span-6 lg:col-start-7">
+            <p>
+              At {company.name}, we believe that owning a piece of land should not be a dream limited to the wealthy, but
+              an opportunity for every common person.
+            </p>
+            <p>
+              Our vision is to make land ownership affordable by identifying strategically located properties in emerging
+              growth corridors and offering plots at budget-friendly prices.
+            </p>
+            <p>
+              We are committed to creating opportunities for every family to own land, secure their future and grow with
+              confidence through transparent practices and responsible development.
+            </p>
+            <p className="display text-4xl text-gold md:text-5xl">Every common person deserves a piece of land.</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Vision and mission: typographic spreads, no boxes */}
+      <section className="bg-paper py-24 md:py-40">
+        <div className="container-x space-y-28 md:space-y-44">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <Heading text="Our *vision*" className="text-[clamp(3rem,7vw,6.4rem)]" />
+              <Reveal delay={0.1}>
+                <p className="display mt-8 max-w-xl text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-forest">
+                  Making land ownership a reality for everyone.
+                </p>
+                <p className="mt-6 max-w-lg text-stone">
+                  To become a trusted and progressive real estate brand by making land ownership affordable for every
+                  common person, identifying tomorrow&apos;s growth destinations today, and creating valuable investment
+                  opportunities for generations to come.
+                </p>
+              </Reveal>
+            </div>
+            <ul className="self-end lg:col-span-5 lg:col-start-8">
+              {vision.map((t) => (
+                <li key={t} className="border-t border-line py-5 text-lg last:border-b">
+                  <Reveal>{t}</Reveal>
+                </li>
               ))}
-            </dl>
+            </ul>
+          </div>
+
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6 lg:col-start-7 lg:text-right">
+              <Heading text="Our *mission*" className="text-[clamp(3rem,7vw,6.4rem)] lg:flex lg:flex-wrap lg:justify-end" />
+            </div>
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+              <ParallaxImage
+                src={photo(IMG.field, 1400)}
+                alt="Farmland under a setting sun"
+                sizes="(min-width:1024px) 40vw, 100vw"
+                className="aspect-[4/3] w-full"
+                strength={5}
+              />
+            </div>
+            <Reveal className="space-y-5 text-lg leading-[1.7] text-stone lg:col-span-6 lg:col-start-7">
+              <p className="display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-forest">
+                Quality open plot ventures at affordable prices.
+              </p>
+              <p>
+                To identify strategically located lands, develop quality open plot ventures at affordable prices, and make
+                land ownership accessible to every common person.
+              </p>
+              <p>
+                Through a strong network of associates, transparent business practices and responsible development, we aim
+                to create valuable opportunities for customers while building a trusted and growing real estate
+                organisation.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Chairman */}
-      <section className="bg-moss py-24 text-white md:py-36">
-        <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-          <h2 className="display text-[clamp(2.2rem,4.6vw,4rem)]">A message from the Chairman</h2>
-          <Reveal>
-            <div className="max-w-2xl space-y-6 text-xl leading-relaxed text-white/85">
-              <p>
-                At {company.name}, we believe that owning a piece of land should not be a dream limited to the wealthy,
-                but an opportunity for every common person.
-              </p>
-              <p>
-                Our vision is to make land ownership affordable by identifying strategically located properties in
-                emerging growth corridors and offering plots at budget-friendly prices.
-              </p>
-              <p>
-                We are committed to creating opportunities for every family to own land, secure their future and grow
-                with confidence through transparent practices and responsible development.
-              </p>
-              <p className="display text-3xl text-saffron">Every common person deserves a piece of land.</p>
-            </div>
-            <p className="mt-10 text-lg font-semibold">{company.chairman}</p>
-            <p className="text-white/60">Chairman</p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Vision and mission */}
-      <section className="bg-chalk py-24 md:py-36">
-        <div className="container-x grid gap-8 lg:grid-cols-2">
-          <Reveal className="rounded-[1.75rem] bg-white p-9 md:p-14">
-            <h2 className="display text-5xl">Our vision</h2>
-            <p className="mt-5 text-2xl font-semibold">Making land ownership a reality for everyone.</p>
-            <p className="mt-5 leading-relaxed text-stone">
-              To become a trusted and progressive real estate brand by making land ownership affordable for every
-              common person, identifying tomorrow&apos;s growth destinations today, and creating valuable investment
-              opportunities for generations to come.
-            </p>
-            <ul className="mt-8 space-y-3 border-t border-line pt-8">
-              {[
-                "Affordable land opportunities for every budget",
-                "Strategically selected locations with future growth potential",
-                "Quality and thoughtfully planned open plot developments",
-                "Building trust and long-term customer relationships",
-                "Expanding our presence across emerging growth destinations",
-              ].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-saffron" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={0.1} className="rounded-[1.75rem] bg-ink p-9 text-white md:p-14">
-            <h2 className="display text-5xl">Our mission</h2>
-            <p className="mt-5 text-2xl font-semibold">
-              Quality open plot ventures at affordable prices.
-            </p>
-            <p className="mt-5 leading-relaxed text-white/70">
-              To identify strategically located lands, develop quality open plot ventures at affordable prices, and make
-              land ownership accessible to every common person.
-            </p>
-            <p className="mt-5 leading-relaxed text-white/70">
-              Through a strong network of associates, transparent business practices and responsible development, we
-              aim to create valuable opportunities for customers while building a trusted and growing real estate
-              organisation.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Goals 2030 */}
-      <section className="bg-white py-24 md:py-36">
+      <section className="bg-sand py-24 md:py-36">
         <div className="container-x">
-          <h2 className="display max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)]">Where we want to be by December 2030</h2>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] bg-line md:grid-cols-2">
-            <div className="bg-white p-10 md:p-14">
-              <p className="display text-[clamp(4rem,9vw,7rem)] leading-none text-saffron">
-                <Counter to={2000} suffix="+" />
-              </p>
-              <p className="mt-4 text-xl font-semibold">Associates</p>
-              <p className="mt-1 text-stone">A strong marketing network across emerging destinations.</p>
-            </div>
-            <div className="bg-white p-10 md:p-14">
-              <p className="display text-[clamp(4rem,9vw,7rem)] leading-none text-saffron">
-                <Counter to={500} suffix="+" />
-              </p>
-              <p className="mt-4 text-xl font-semibold">Acres</p>
-              <p className="mt-1 text-stone">Our target land bank.</p>
-            </div>
+          <Heading text="Where we want to be by *December 2030*" className="max-w-4xl text-[clamp(2.8rem,5.4vw,5.2rem)]" />
+          <div className="mt-16 grid gap-px bg-forest/15 md:grid-cols-2">
+            {[
+              [2000, "Associates", "A strong marketing network across emerging destinations."],
+              [500, "Acres", "Our target land bank."],
+            ].map(([n, l, d]) => (
+              <Reveal key={l} className="bg-sand py-10 md:px-10 md:py-14 md:first:pl-0">
+                <p className="display text-[clamp(5rem,12vw,10rem)] font-light leading-none text-forest">
+                  <Counter to={n} suffix="+" />
+                </p>
+                <p className="mt-5 text-xl font-medium">{l}</p>
+                <p className="text-stone">{d}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Registrations */}
-      <section className="bg-chalk py-24 md:py-32">
-        <div className="container-x">
-          <h2 className="display text-[clamp(2rem,4vw,3.4rem)]">Registrations and certifications</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {credentials.map((c) => (
-              <Reveal key={c.title} className="rounded-3xl border border-line bg-white p-8">
-                <h3 className="text-lg font-semibold">{c.title}</h3>
-                <p className="mt-3 leading-relaxed text-stone">{c.text}</p>
-              </Reveal>
+      <section className="bg-ivory py-24 md:py-36">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <Heading text="Registrations *and certifications*" className="text-[clamp(2.6rem,4.6vw,4.4rem)] lg:col-span-5" />
+          <dl className="lg:col-span-6 lg:col-start-7">
+            {registrations.map(([k, v]) => (
+              <div key={k} className="grid gap-1 border-t border-line py-6 last:border-b md:grid-cols-3 md:gap-6">
+                <dt className="text-stone">{k}</dt>
+                <dd className="md:col-span-2">{v}</dd>
+              </div>
             ))}
-          </div>
-          <div className="mt-14">
-            <Button href="/projects" variant="dark">See our projects</Button>
-          </div>
+          </dl>
+        </div>
+        <div className="container-x mt-16">
+          <Button href="/projects" variant="dark">See our projects</Button>
         </div>
       </section>
     </>

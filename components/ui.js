@@ -7,12 +7,15 @@ import {
   motion,
   animate,
   useInView,
+  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 
+const EASE = [0.16, 1, 0.3, 1];
+
 export const Arrow = ({ className = "" }) => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
@@ -41,57 +44,119 @@ export function Button({ href, variant = "primary", children, className = "", ..
   );
 }
 
-/** Subtle fade for blocks of content. Used sparingly. */
-export function Reveal({ children, delay = 0, className = "", y = 24 }) {
+/**
+ * Headline with a masked word-by-word reveal.
+ * Wrap words in *asterisks* to set them in italic: "Every common person deserves *a piece of land.*"
+ */
+export function Heading({ as: Tag = "h2", text, className = "", delay = 0 }) {
+  const plain = text.replace(/\*/g, "");
+  const words = text
+    .split(/(\*[^*]+\*)/)
+    .filter(Boolean)
+    .flatMap((part) => {
+      const italic = part.startsWith("*");
+      return part
+        .replace(/\*/g, "")
+        .split(" ")
+        .filter(Boolean)
+        .map((w) => ({ w, italic }));
+    });
+  return (
+    <Tag className={`display ${className}`} aria-label={plain}>
+      {words.map(({ w, italic }, i) => (
+        <span
+          key={i}
+          aria-hidden="true"
+          className="mr-[0.22em] inline-block overflow-hidden pb-[0.14em] pr-[0.04em] pt-[0.08em] -mb-[0.14em] -mt-[0.08em] align-bottom"
+        >
+          <motion.span
+            className={`inline-block ${italic ? "italic" : ""}`}
+            initial={{ y: "112%" }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+            transition={{ duration: 1.15, delay: delay + i * 0.045, ease: EASE }}
+          >
+            {w}
+          </motion.span>
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+export function Reveal({ children, delay = 0, className = "", y = 28 }) {
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 1, delay, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
 
-/** Image that unveils with a clip-path wipe and drifts slightly on scroll. */
-export function ParallaxImage({ src, alt, className = "", sizes = "(min-width:1024px) 50vw, 100vw", priority = false, strength = 8 }) {
+/**
+ * Image with a clip-path unveil and gentle scroll parallax.
+ * `fit` keeps the photograph uncropped beyond the frame's own ratio; images are never edited.
+ */
+export function ParallaxImage({
+  src,
+  alt,
+  className = "",
+  sizes = "(min-width:1024px) 50vw, 100vw",
+  priority = false,
+  strength = 6,
+  quality = 90,
+  position = "center",
+}) {
   const ref = useRef(null);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [`-${strength}%`, `${strength}%`]);
   return (
     <motion.div
       ref={ref}
-      className={`relative overflow-hidden ${className}`}
-      initial={{ clipPath: "inset(12% 0 0 0)" }}
+      className={`relative overflow-hidden bg-sand ${className}`}
+      initial={{ clipPath: "inset(14% 0 0 0)" }}
       whileInView={{ clipPath: "inset(0% 0 0 0)" }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 1.3, ease: EASE }}
     >
-      <motion.div className="absolute inset-0 scale-[1.18]" style={{ y }}>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      <motion.div className="absolute inset-0" style={{ y: reduce ? 0 : y, scale: reduce ? 1 : 1 + strength / 40 }}>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          quality={quality}
+          className="object-cover"
+          style={{ objectPosition: position }}
+        />
       </motion.div>
     </motion.div>
   );
 }
 
-export function Counter({ to, suffix = "", duration = 2.2 }) {
+export function Counter({ to, suffix = "", duration = 2.4 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [val, setVal] = useState(0);
+  const reduce = useReducedMotion();
+  const [val, setVal] = useState(reduce ? to : 0);
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || reduce) return;
     const c = animate(0, to, {
       duration,
-      ease: [0.16, 1, 0.3, 1],
+      ease: EASE,
       onUpdate: (v) => setVal(Math.round(v)),
     });
     return () => c.stop();
-  }, [inView, to, duration]);
+  }, [inView, to, duration, reduce]);
   return (
-    <span ref={ref}>
+    <span ref={ref} className="tabular-nums">
       {val.toLocaleString("en-IN")}
       {suffix}
     </span>
@@ -101,7 +166,7 @@ export function Counter({ to, suffix = "", duration = 2.2 }) {
 /** Words light up as you scroll through the paragraph. */
 export function ScrollWords({ text, className = "" }) {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 50%"] });
   const words = text.split(" ");
   return (
     <p ref={ref} className={className}>
@@ -114,43 +179,53 @@ export function ScrollWords({ text, className = "" }) {
   );
 }
 function Word({ children, progress, range }) {
-  const opacity = useTransform(progress, range, [0.16, 1]);
+  const reduce = useReducedMotion();
+  const t = useTransform(progress, range, [0.2, 1]);
   return (
-    <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">
+    <motion.span style={{ opacity: reduce ? 1 : t }} className="mr-[0.25em] inline-block">
       {children}
     </motion.span>
   );
 }
 
-export function PageHero({ title, intro, img, alt }) {
+/** Project status marker: pulsing dot for live projects, check for finished ones. */
+export function StatusMark({ status, tone = "dark", className = "" }) {
+  const live = status === "Ongoing";
+  const text = tone === "light" ? "text-ivory" : "text-charcoal";
   return (
-    <section className="relative isolate flex min-h-[68vh] items-end overflow-hidden bg-moss text-white">
-      <Image src={img} alt={alt} fill priority sizes="100vw" className="-z-10 object-cover opacity-60" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-moss via-moss/50 to-black/30" />
-      <div className="container-x pb-16 pt-44 md:pb-24">
-        <h1 className="display max-w-4xl text-[clamp(2.8rem,8vw,6.5rem)]">
-          {title.split(" ").map((w, i) => (
-            <span key={i} className="mr-[0.22em] inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom">
-              <motion.span
-                className="inline-block"
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1.1, delay: 0.15 + i * 0.07, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {w}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
-        <motion.p
-          className="mt-6 max-w-xl text-lg leading-relaxed text-white/80"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {intro}
-        </motion.p>
+    <span className={`inline-flex items-center gap-2.5 text-sm font-medium ${text} ${className}`}>
+      {live ? (
+        <span className="relative grid h-2.5 w-2.5 place-items-center" aria-hidden="true">
+          <span className="pulse-ring absolute inset-0 rounded-full bg-gold" />
+          <span className="relative h-2.5 w-2.5 rounded-full bg-gold" />
+        </span>
+      ) : (
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gold">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M7.5 12.5l3 3 6-6.5" />
+        </svg>
+      )}
+      {status}
+    </span>
+  );
+}
+
+/** Opening block for inner pages: big headline, supporting copy, hairline. Image is supplied by each page. */
+export function PageIntro({ title, intro, className = "" }) {
+  return (
+    <section className={`container-x pt-16 md:pt-24 ${className}`}>
+      <div className="grid gap-10 md:grid-cols-12 md:items-end">
+        <Heading
+          as="h1"
+          text={title}
+          className="text-[clamp(3.2rem,9vw,8.5rem)] md:col-span-8"
+          delay={0.1}
+        />
+        <Reveal className="md:col-span-4 md:pb-3" delay={0.5}>
+          <p className="max-w-sm text-lg leading-relaxed text-stone">{intro}</p>
+        </Reveal>
       </div>
     </section>
   );
 }
+

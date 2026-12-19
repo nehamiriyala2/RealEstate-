@@ -1,11 +1,18 @@
-import { Bodoni_Moda, Manrope } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
-import Navbar from "@/components/Navbar";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Providers from "@/components/Providers";
 
-const bodoni = Bodoni_Moda({ subsets: ["latin"], variable: "--font-bodoni", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+const dm = DM_Sans({ subsets: ["latin"], variable: "--font-dm", display: "swap" });
 
 export const metadata = {
   title: {
@@ -17,14 +24,24 @@ export const metadata = {
   icons: { icon: "/logo.png" },
 };
 
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#1f3a2b" };
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${bodoni.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${dm.variable}`}>
       <body>
-        <SmoothScroll />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <a
+          href="#main"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-gold px-5 py-3 font-medium text-forest-deep focus:translate-y-0"
+        >
+          Skip to main content
+        </a>
+        <Providers>
+          <SmoothScroll />
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );

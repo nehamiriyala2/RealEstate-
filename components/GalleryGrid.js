@@ -1,21 +1,41 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { gallery } from "@/lib/data";
 
 const cats = ["All", ...Array.from(new Set(gallery.map((g) => g.cat)))];
+const countOf = (c) => gallery.filter((g) => c === "All" || g.cat === c).length;
+
+// Repeating 12-column rhythm: wide, narrow, narrow, wide, even, even. Vertical offsets stagger the rows.
+const spans = [
+  "md:col-span-7",
+  "md:col-span-5 md:mt-24",
+  "md:col-span-5",
+  "md:col-span-7 md:mt-24",
+  "md:col-span-6",
+  "md:col-span-6 md:mt-24",
+];
+
+const isPortrait = (g) => g.ratio.includes("3/4");
+const pad = (n) => String(n + 1).padStart(2, "0");
 
 export default function GalleryGrid() {
   const [cat, setCat] = useState("All");
   const [open, setOpen] = useState(null);
+  const trigger = useRef(null);
   const items = gallery.filter((g) => cat === "All" || g.cat === cat);
+
+  const close = () => {
+    setOpen(null);
+    trigger.current?.focus();
+  };
 
   useEffect(() => {
     if (open === null) return;
     const k = (e) => {
-      if (e.key === "Escape") setOpen(null);
+      if (e.key === "Escape") close();
       if (e.key === "ArrowRight") setOpen((o) => (o + 1) % items.length);
       if (e.key === "ArrowLeft") setOpen((o) => (o - 1 + items.length) % items.length);
     };
@@ -28,56 +48,62 @@ export default function GalleryGrid() {
   }, [open, items.length]);
 
   return (
-    <section className="bg-white py-20 md:py-28">
-      <div className="container-x">
-        <div role="tablist" aria-label="Filter photos" className="mb-12 flex flex-wrap gap-3">
-          {cats.map((c) => (
-            <button
-              key={c}
-              role="tab"
-              aria-selected={cat === c}
-              onClick={() => setCat(c)}
-              className={`rounded-full border px-6 py-2.5 text-sm font-semibold transition-colors duration-300 ${
-                cat === c ? "border-ink bg-ink text-white" : "border-line hover:border-ink"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+    <section className="container-x py-14 md:py-24">
+      <div role="group" aria-label="Filter photos" className="mb-14 flex flex-wrap gap-x-8 gap-y-3">
+        {cats.map((c) => (
+          <button
+            key={c}
+            aria-pressed={cat === c}
+            onClick={() => setCat(c)}
+            className={`link-underline pb-1 text-lg transition-colors ${
+              cat === c ? "text-forest [background-size:100%_1px]" : "text-stone hover:text-forest"
+            }`}
+          >
+            {c} <sup className="text-xs">{countOf(c)}</sup>
+          </button>
+        ))}
+      </div>
 
-        <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
-          <AnimatePresence mode="popLayout">
-            {items.map((g, i) => (
-              <motion.button
-                key={g.src}
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
-                onClick={() => setOpen(i)}
-                aria-label={`Enlarge photo: ${g.alt}`}
-                className="group relative mb-5 block w-full break-inside-avoid overflow-hidden rounded-2xl"
+      <ul className="grid items-start gap-x-6 gap-y-10 md:grid-cols-12 md:gap-y-14">
+        <AnimatePresence mode="popLayout">
+          {items.map((g, i) => (
+            <motion.li
+              key={g.src}
+              layout
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className={`${spans[i % spans.length]} ${isPortrait(g) ? "md:justify-self-center" : ""}`}
+            >
+              <button
+                onClick={(e) => {
+                  trigger.current = e.currentTarget;
+                  setOpen(i);
+                }}
+                aria-label={`Open photo ${i + 1} of ${items.length}: ${g.alt}`}
+                className={`group block w-full cursor-zoom-in text-left ${isPortrait(g) ? "max-w-[340px]" : ""}`}
               >
-                <span className={`relative block w-full ${g.ratio}`}>
+                {/* Natural aspect ratio: the photographs are shown whole, never cropped. */}
+                <span className={`relative block w-full overflow-hidden bg-sand ${isPortrait(g) ? "aspect-[9/16]" : "aspect-video"}`}>
                   <Image
                     src={g.src}
                     alt={g.alt}
                     fill
-                    sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.08]"
+                    sizes="(min-width:768px) 58vw, 100vw"
+                    quality={90}
+                    className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
                   />
-                  <span className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/35" />
-                  <span className="absolute bottom-4 left-4 translate-y-3 rounded-full bg-white px-4 py-1.5 text-sm font-semibold opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                    {g.cat}
-                  </span>
                 </span>
-              </motion.button>
-            ))}
-          </AnimatePresence>
-        </div>
-      </div>
+                <span className="mt-3 flex items-baseline justify-between gap-4 text-sm text-stone">
+                  <span className="transition-colors group-hover:text-forest">{g.cat}</span>
+                  <span className="display text-lg">{pad(i)}</span>
+                </span>
+              </button>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
 
       <AnimatePresence>
         {open !== null && items[open] && (
@@ -85,29 +111,56 @@ export default function GalleryGrid() {
             role="dialog"
             aria-modal="true"
             aria-label="Photo viewer"
-            className="fixed inset-0 z-[70] grid place-items-center bg-ink/95 p-4 md:p-10"
+            className="fixed inset-0 z-[70] flex flex-col bg-forest-deep/97 p-4 md:p-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setOpen(null)}
+            onClick={close}
           >
-            <motion.div
-              key={items[open].src}
-              className="relative h-full w-full max-w-6xl"
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <Image src={items[open].src} alt={items[open].alt} fill sizes="100vw" className="object-contain" />
-            </motion.div>
-            <button
-              onClick={() => setOpen(null)}
-              aria-label="Close"
-              className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-white text-ink"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-            </button>
-            <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm text-white/70">{items[open].alt}</p>
+            <div className="flex items-center justify-between text-ivory">
+              <p className="display text-2xl">
+                {pad(open)} <span className="text-ivory/50">/ {String(items.length).padStart(2, "0")}</span>
+              </p>
+              <button
+                autoFocus
+                onClick={(e) => {
+                  e.stopPropagation();
+                  close();
+                }}
+                aria-label="Close"
+                className="grid h-12 w-12 place-items-center rounded-full border border-ivory/30 transition-colors hover:bg-gold hover:text-forest-deep"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+
+            <div className="relative mx-auto my-4 min-h-0 w-full max-w-[1100px] flex-1">
+              <motion.div
+                key={items[open].src}
+                className="absolute inset-0"
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Image src={items[open].src} alt={items[open].alt} fill sizes="1100px" quality={90} className="object-contain" />
+              </motion.div>
+            </div>
+
+            <div className="flex items-center justify-between gap-4 text-ivory" onClick={(e) => e.stopPropagation()}>
+              <p className="max-w-xl text-sm text-ivory/75">{items[open].alt}</p>
+              <div className="flex gap-3">
+                {[["Previous photo", -1], ["Next photo", 1]].map(([label, d]) => (
+                  <button
+                    key={label}
+                    onClick={() => setOpen((o) => (o + d + items.length) % items.length)}
+                    aria-label={label}
+                    className="grid h-12 w-12 place-items-center rounded-full border border-ivory/30 transition-colors hover:bg-gold hover:text-forest-deep"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ transform: d < 0 ? "scaleX(-1)" : undefined }}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </button>
+                ))}
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
