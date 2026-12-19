@@ -129,8 +129,8 @@ export default function About() {
             </div>
             <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
               <ParallaxImage
-                src="/assets/architecture-detail.jpg"
-                alt="Contemporary house with timber and glass facade (illustrative)"
+                src="/assets/landscape-field.jpg"
+                alt="Open green land under a clear sky (illustrative)"
                 sizes="(min-width:1024px) 40vw, 100vw"
                 className="aspect-[4/3] w-full"
                 strength={5}

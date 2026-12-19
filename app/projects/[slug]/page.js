@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }) {
     ["Client", p.client],
     ["Approval", p.approval || "Approval details shared on enquiry"],
     ["Location", p.location || "Shared on enquiry"],
-    [p.illustrative ? "Number of units" : "Number of plots", p.plots || "Shared on enquiry"],
+    ["Number of plots", p.plots || "Shared on enquiry"],
   ];
 
   return (
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }) {
           </p>
           {p.approval && <p>The layout is a {p.approval}.</p>}
           <p className="text-base text-stone">
-            {p.illustrative ? "Unit details, pricing and availability" : "Plot sizes, pricing and availability"} change as the project progresses. Speak to our team for the latest.
+            Plot sizes, pricing and availability change as the project progresses. Speak to our team for the latest.
           </p>
         </Reveal>
       </section>
@@ -96,7 +96,7 @@ export default async function ProjectPage({ params }) {
       {/* Staggered photographs from the gallery */}
       <section className="container-x py-16 md:py-28">
         <div className="mb-10 flex items-end justify-between gap-6">
-          <Heading text={p.illustrative ? "Architecture *and interiors*" : "Site *photographs*"} className="text-[clamp(2.5rem,6vw,5rem)]" />
+          <Heading text={p.illustrative ? "The *land* and surroundings" : "Site *photographs*"} className="text-[clamp(2.5rem,6vw,5rem)]" />
           {!p.illustrative && <Link href="/gallery" className="link-underline hidden pb-0.5 text-orange-deep md:block">Open the full gallery</Link>}
         </div>
         <div className="grid items-start gap-5 md:grid-cols-12">
@@ -120,7 +120,7 @@ export default async function ProjectPage({ params }) {
           ))}
         </div>
         <p className="mt-6 text-sm text-stone">
-          {p.illustrative ? "Illustrative architectural photography, not final project renders." : "Photographs from the SH Infra site gallery."}
+          {p.illustrative ? "Illustrative land photography, not final project imagery." : "Photographs from the SH Infra site gallery."}
         </p>
       </section>
 

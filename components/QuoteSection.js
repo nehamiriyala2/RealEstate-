@@ -7,8 +7,8 @@ export default function QuoteSection() {
     <section className="relative isolate overflow-hidden bg-ink text-ivory">
       <div className="absolute inset-0 -z-10">
         <ParallaxImage
-          src="/assets/residence-dusk.jpg"
-          alt="Contemporary home glowing at dusk (illustrative photograph)"
+          src="/assets/landscape-field.jpg"
+          alt="Wide open green land under a clear sky (illustrative photograph)"
           sizes="100vw"
           strength={10}
           quality={90}

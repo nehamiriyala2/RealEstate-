@@ -1,12 +1,12 @@
 import Image from "next/image";
 import HomeHero from "@/components/HomeHero";
 import PlotMap from "@/components/PlotMap";
-import FeaturedSevenHills from "@/components/FeaturedSevenHills";
+import FeaturedHeavenHills from "@/components/FeaturedHeavenHills";
 import OfficeSection from "@/components/OfficeSection";
 import ServicesShowcase from "@/components/ServicesShowcase";
 import ProjectCards from "@/components/ProjectCards";
 import QuoteSection from "@/components/QuoteSection";
-import { Button, CountUp, Heading, Reveal, ParallaxImage } from "@/components/ui";
+import { Button, CountUp, Heading, Reveal, SlideIn } from "@/components/ui";
 import { stats, company } from "@/lib/data";
 
 export default function Home() {
@@ -40,22 +40,26 @@ export default function Home() {
         </div>
       </section>
 
-      <FeaturedSevenHills />
+      <FeaturedHeavenHills />
 
-      {/* About: two overlapping photographs */}
-      <section className="section-pad bg-paper">
-        <div className="container-x grid items-center gap-20 lg:grid-cols-12">
+      {/* About: portrait photograph sliding in from the left, with a floating stat card */}
+      <section className="section-pad bg-ivory">
+        <div className="container-x grid items-center gap-16 lg:grid-cols-12 lg:gap-24">
           <div className="relative lg:col-span-6">
-            <ParallaxImage
-              src="/assets/residence-exterior.jpg"
-              alt="Modern residence with timber cladding and landscaped lawn (illustrative)"
-              sizes="(min-width:1024px) 40vw, 80vw"
-              className="aspect-[3/4] w-[78%] rounded-2xl"
-              strength={4}
-            />
-            <Reveal className="absolute -bottom-10 right-0 w-[52%] md:-bottom-16" delay={0.2} y={50}>
-              <div className="relative aspect-video overflow-hidden rounded-xl border-[10px] border-paper bg-sand md:border-[14px]">
-                <Image src="/assets/interior-living.jpg" alt="Bright contemporary living room (illustrative)" fill sizes="(min-width:1024px) 26vw, 44vw" quality={90} className="object-cover" />
+            <SlideIn from="left" className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-sand">
+              <Image
+                src="/images/about-family.jpg"
+                alt="Aerial view of a planned residential layout (illustrative photograph)"
+                fill
+                quality={85}
+                sizes="(min-width:1280px) 600px, (min-width:1024px) 46vw, 100vw"
+                className="object-cover"
+              />
+            </SlideIn>
+            <Reveal className="absolute -bottom-6 right-4 md:-right-6" delay={0.5} y={30}>
+              <div className="rounded-2xl border border-line bg-paper px-7 py-5 shadow-[0_30px_60px_-30px_rgba(59,44,34,0.45)]">
+                <p className="display text-5xl text-orange-deep">500+</p>
+                <p className="text-sm text-stone">plots sold</p>
               </div>
             </Reveal>
           </div>
@@ -101,6 +105,36 @@ export default function Home() {
       <OfficeSection />
 
       <QuoteSection />
+
+      {/* Vision and 2030 goals */}
+      <section className="section-pad bg-sand">
+        <div className="container-x">
+          <Reveal>
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-orange-deep">
+              <span className="h-px w-10 bg-orange" /> Our vision
+            </p>
+          </Reveal>
+          <Heading text="Making Land Ownership *a Reality for Everyone.*" className="h-section mt-4 max-w-5xl" />
+          <p className="mt-10 text-lg text-stone">Where we want to be by December 2030</p>
+          <div className="mt-6 grid gap-px bg-walnut/15 md:grid-cols-2">
+            {[
+              [2000, "Associates", "A strong marketing network across emerging destinations."],
+              [500, "Acres", "Our target land bank."],
+            ].map(([n, l, d]) => (
+              <Reveal key={l} className="bg-sand py-10 md:px-10 md:py-14 md:first:pl-0">
+                <p className="display text-[clamp(3rem,7vw,6.5rem)] font-light leading-none text-orange-deep">
+                  <CountUp to={n} suffix="+" />
+                </p>
+                <p className="mt-5 text-xl font-medium">{l}</p>
+                <p className="text-stone">{d}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mt-12">
+            <p className="display text-[clamp(1.8rem,3.4vw,3rem)] text-charcoal">Building a Stronger Future Together.</p>
+          </Reveal>
+        </div>
+      </section>
 
       {/* Closing invitation */}
       <section className="section-pad bg-orange text-white">

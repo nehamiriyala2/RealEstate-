@@ -1,39 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Button } from "@/components/ui";
 import SplitText from "@/components/SplitText";
 
 const EASE = [0.16, 1, 0.3, 1];
-const words = ["plots", "farms", "futures", "homes"];
-
-function RotatingWord() {
-  const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduce) return;
-    const t = setInterval(() => setI((n) => (n + 1) % words.length), 2600);
-    return () => clearInterval(t);
-  }, [reduce]);
-  return (
-    <span aria-hidden="true" className="relative inline-block overflow-hidden pb-[0.14em] align-bottom italic text-gold">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={words[i]}
-          className="inline-block"
-          initial={{ y: "110%" }}
-          animate={{ y: 0 }}
-          exit={{ y: "-110%" }}
-          transition={{ duration: 0.8, ease: EASE }}
-        >
-          {words[i]}.
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
 
 export default function HomeHero() {
   const ref = useRef(null);
@@ -50,17 +23,17 @@ export default function HomeHero() {
       <motion.div className="absolute inset-[-2%]" style={{ y: p(bgY) }}>
         <div className="kenburns absolute inset-0">
           <Image
-            src="/assets/about-golden-field.jpg"
-            alt="Golden farmland stretching to the horizon at sunset (illustrative photograph)"
+            src="/images/hero.jpg"
+            alt="Open farmland and land at golden hour (illustrative photograph)"
             fill
             priority
-            quality={90}
+            quality={85}
             sizes="100vw"
             className="object-cover"
           />
         </div>
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/35 to-ink/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/35 to-ink/25" />
 
       {/* Floating cards, sliding in from the screen edges */}
       <motion.div
@@ -74,7 +47,7 @@ export default function HomeHero() {
           transition={{ duration: 1.5, delay: 0.9, ease: EASE }}
           className="relative aspect-[3/4] overflow-hidden rounded-2xl border-[6px] border-paper/90 shadow-2xl"
         >
-          <Image src="/assets/residence-exterior.jpg" alt="" fill sizes="250px" quality={85} className="object-cover" />
+          <Image src="/assets/landscape-field.jpg" alt="" fill sizes="250px" quality={85} className="object-cover" />
         </motion.div>
       </motion.div>
       <motion.div
@@ -88,7 +61,7 @@ export default function HomeHero() {
           transition={{ duration: 1.5, delay: 1.1, ease: EASE }}
           className="relative aspect-[4/3] overflow-hidden rounded-2xl border-[6px] border-paper/90 shadow-2xl"
         >
-          <Image src="/assets/interior-living.jpg" alt="" fill sizes="300px" quality={85} className="object-cover" />
+          <Image src="/assets/aerial-planning.jpg" alt="" fill sizes="300px" quality={85} className="object-cover" />
         </motion.div>
       </motion.div>
 
@@ -99,27 +72,22 @@ export default function HomeHero() {
           transition={{ duration: 0.8, ease: EASE }}
           className="mb-6 flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.26em] text-gold"
         >
-          <span className="h-px w-10 bg-gold" /> SH Infra Projects · Hyderabad <span className="h-px w-10 bg-gold" />
+          <span className="h-px w-10 bg-gold" /> SH INFRA PROJECTS · HYDERABAD <span className="h-px w-10 bg-gold" />
         </motion.p>
         <SplitText
           as="h1"
           immediate
           delay={0.2}
-          label="Where families find their plots, farms, futures and homes."
-          text="Where families find their"
-          className="h-hero mx-auto max-w-[16ch] sm:max-w-none"
-        >
-          <br aria-hidden="true" />
-          <RotatingWord />
-        </SplitText>
+          text="Every common person deserves *a piece of land.*"
+          className="h-hero mx-auto max-w-[14ch] sm:max-w-4xl [&_.italic]:text-gold"
+        />
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1, ease: EASE }}
         >
           <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ivory/85">
-            Affordable open plots in growth corridors around Hyderabad, laid out with clear boundaries and priced for
-            ordinary families.
+            Making land ownership a reality for everyone. Affordable open plots in emerging growth corridors, with clear boundaries and budget-friendly prices.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Button href="/projects" variant="primary">View projects</Button>

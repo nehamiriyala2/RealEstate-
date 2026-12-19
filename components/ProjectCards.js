@@ -8,7 +8,7 @@ import { Reveal, StatusMark, Arrow } from "@/components/ui";
 
 // Curated residential/landscape photography for the home page (never the site gallery).
 const images = {
-  "heaven-hills": { src: "/assets/heaven-hills-apartment.jpg", alt: "Contemporary apartment building with balconies" },
+  "heaven-hills": { src: "/images/heaven-hills.jpg", alt: "Aerial view of an open plot layout" },
   "hill-view-township": { src: "/assets/about-aerial-homes.jpg", alt: "Aerial view of a planned residential neighbourhood" },
   "golden-farms": { src: "/assets/about-golden-field.jpg", alt: "Golden open land at sunset" },
   "golden-farms-phase-1": { src: "/assets/landscape-field.jpg", alt: "Wide green landscape" },

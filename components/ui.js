@@ -60,6 +60,21 @@ export function Button({ href, variant = "primary", children, className = "", ..
   );
 }
 
+/** Slides its child in from the left or right edge when it scrolls into view. */
+export function SlideIn({ from = "left", children, className = "" }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ x: from === "left" ? -120 : 120, opacity: 0 }}
+      whileInView={{ x: 0, opacity: 1 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 1.4, ease: EASE }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 /** Section/page heading: masked word-by-word reveal (see SplitText). */
 export function Heading(props) {
   return <SplitText {...props} />;
