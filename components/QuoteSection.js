@@ -1,5 +1,6 @@
 import { Button, ParallaxImage, ScrollWords, Reveal } from "@/components/ui";
 import { company } from "@/lib/data";
+import { images } from "@/lib/images";
 
 /** Full-bleed parallax photograph with the chairman's quote lighting up word by word as you scroll. */
 export default function QuoteSection() {
@@ -7,11 +8,11 @@ export default function QuoteSection() {
     <section className="relative isolate overflow-hidden bg-ink text-ivory">
       <div className="absolute inset-0 -z-10">
         <ParallaxImage
-          src="/assets/landscape-field.jpg"
+          src={images.quote}
           alt="Wide open green land under a clear sky (illustrative photograph)"
           sizes="100vw"
           strength={10}
-          quality={90}
+          quality={85}
           className="h-full w-full"
         />
       </div>

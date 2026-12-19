@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import SplitText from "@/components/SplitText";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -105,7 +105,7 @@ export function ParallaxImage({
   sizes = "(min-width:1024px) 50vw, 100vw",
   priority = false,
   strength = 6,
-  quality = 90,
+  quality = 85,
   position = "center",
 }) {
   const ref = useRef(null);
@@ -122,7 +122,7 @@ export function ParallaxImage({
       transition={{ duration: 1.3, ease: EASE }}
     >
       <motion.div className="absolute inset-0" style={{ y: reduce ? 0 : y, scale: reduce ? 1 : 1 + strength / 40 }}>
-        <Image
+        <SafeImage
           src={src}
           alt={alt}
           fill

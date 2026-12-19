@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
+import { images } from "@/lib/images";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Button } from "@/components/ui";
@@ -22,8 +23,8 @@ export default function HomeHero() {
     <section ref={ref} className="relative isolate flex h-[calc(100svh-5.2rem)] min-h-[560px] items-center justify-center overflow-hidden bg-ink text-ivory">
       <motion.div className="absolute inset-[-2%]" style={{ y: p(bgY) }}>
         <div className="kenburns absolute inset-0">
-          <Image
-            src="/images/hero.jpg"
+          <SafeImage
+            src={images.hero}
             alt="Open farmland and land at golden hour (illustrative photograph)"
             fill
             priority
@@ -47,7 +48,7 @@ export default function HomeHero() {
           transition={{ duration: 1.5, delay: 0.9, ease: EASE }}
           className="relative aspect-[3/4] overflow-hidden rounded-2xl border-[6px] border-paper/90 shadow-2xl"
         >
-          <Image src="/assets/landscape-field.jpg" alt="" fill sizes="250px" quality={85} className="object-cover" />
+          <SafeImage src={images.heroCard1} alt="" fill sizes="250px" quality={85} className="object-cover" />
         </motion.div>
       </motion.div>
       <motion.div
@@ -61,7 +62,7 @@ export default function HomeHero() {
           transition={{ duration: 1.5, delay: 1.1, ease: EASE }}
           className="relative aspect-[4/3] overflow-hidden rounded-2xl border-[6px] border-paper/90 shadow-2xl"
         >
-          <Image src="/assets/aerial-planning.jpg" alt="" fill sizes="300px" quality={85} className="object-cover" />
+          <SafeImage src={images.heroCard2} alt="" fill sizes="300px" quality={85} className="object-cover" />
         </motion.div>
       </motion.div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import { motion } from "motion/react";
 import { services } from "@/lib/data";
 import { Reveal } from "@/components/ui";
@@ -23,12 +23,12 @@ export default function ServicesShowcase() {
               viewport={{ once: true, margin: "0px 0px -12% 0px" }}
               transition={{ duration: 1.4, ease: EASE }}
             >
-              <Image
+              <SafeImage
                 src={s.src}
                 alt={s.alt}
                 fill
                 sizes="(min-width:1024px) 58vw, 100vw"
-                quality={90}
+                quality={85}
                 className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.06]"
               />
             </motion.div>

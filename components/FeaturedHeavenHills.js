@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
+import { images } from "@/lib/images";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Button, Heading, Reveal, StatusMark } from "@/components/ui";
@@ -35,6 +36,8 @@ export default function FeaturedHeavenHills() {
           <Reveal delay={0.2} className="mt-6 border-t border-line pt-6">
             <p className="display text-6xl text-orange-deep md:text-7xl">
               {p.acres} <span className="text-3xl text-charcoal md:text-4xl">acres</span>
+              <span className="mx-3 text-gold">·</span>
+              {p.plots} <span className="text-3xl text-charcoal md:text-4xl">plots</span>
             </p>
           </Reveal>
           <Reveal delay={0.25} className="mt-8">
@@ -55,11 +58,11 @@ export default function FeaturedHeavenHills() {
               className="absolute -left-4 -top-4 hidden h-full w-full rounded-3xl border border-gold/70 md:block"
               style={{ y: reduce ? 0 : frameY }}
             />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-sand">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-sand">
               <motion.div className="absolute inset-[-6%]" style={{ y: reduce ? 0 : y }}>
-                <Image
-                  src="/images/heaven-hills.jpg"
-                  alt="Aerial view of an open plot layout (illustrative photograph)"
+                <SafeImage
+                  src={images.heavenHills}
+                  alt="Apartment buildings with landscaped gardens at golden hour (illustrative photograph)"
                   fill
                   quality={85}
                   sizes="(min-width:1280px) 740px, (min-width:1024px) 58vw, 100vw"

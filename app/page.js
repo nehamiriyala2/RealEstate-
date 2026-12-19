@@ -1,4 +1,5 @@
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
+import { images } from "@/lib/images";
 import HomeHero from "@/components/HomeHero";
 import PlotMap from "@/components/PlotMap";
 import FeaturedHeavenHills from "@/components/FeaturedHeavenHills";
@@ -47,9 +48,9 @@ export default function Home() {
         <div className="container-x grid items-center gap-16 lg:grid-cols-12 lg:gap-24">
           <div className="relative lg:col-span-6">
             <SlideIn from="left" className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-sand">
-              <Image
-                src="/images/about-family.jpg"
-                alt="Aerial view of a planned residential layout (illustrative photograph)"
+              <SafeImage
+                src={images.aboutFamily}
+                alt="Aerial view of homes and gardens along a tree-lined road (illustrative photograph)"
                 fill
                 quality={85}
                 sizes="(min-width:1280px) 600px, (min-width:1024px) 46vw, 100vw"
