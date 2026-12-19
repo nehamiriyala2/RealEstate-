@@ -32,13 +32,13 @@ export default function About() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <ParallaxImage
-              src="/gallery/site-14.jpg"
-              alt="Long layout road lined with kerbs and young trees"
+              src="/office/office-02.jpg"
+              alt="A team member working at her desk in the SH Infra office"
               sizes="(min-width:1024px) 40vw, 100vw"
               className="aspect-video w-full"
               strength={3}
             />
-            <p className="mt-3 text-sm text-stone">One of our layout roads, lined with young trees.</p>
+            <p className="mt-3 text-sm text-stone">Inside the SH Infra office.</p>
           </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">

@@ -7,8 +7,8 @@ export default function Footer() {
   const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`;
   return (
     <footer id="contact" className="relative overflow-hidden bg-forest-deep text-ivory">
-      <div className="container-x pt-20 md:pt-28">
-        <div className="grid gap-14 lg:grid-cols-12">
+      <div className="container-x pb-10 pt-12 md:pt-14">
+        <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3.5" aria-label={`${company.short} home`}>
               <span className="relative block h-14 w-14 overflow-hidden rounded-full bg-white ring-2 ring-gold/70">
@@ -79,14 +79,6 @@ export default function Footer() {
             </div>
           </div>
         </div>
-
-        {/* Oversized wordmark, a nod to editorial real estate sites */}
-        <p
-          aria-hidden="true"
-          className="display mt-20 select-none whitespace-nowrap text-center text-[clamp(4rem,18.5vw,19rem)] leading-[0.8] text-ivory/[0.07]"
-        >
-          SH INFRA
-        </p>
       </div>
 
       <div className="border-t border-ivory/10">

@@ -42,8 +42,8 @@ export default function Home() {
         <div className="container-x grid items-center gap-16 lg:grid-cols-12">
           <div className="relative lg:col-span-6">
             <ParallaxImage
-              src="/gallery/site-17.jpg"
-              alt="Solar street light along a layout road"
+              src="/assets/about-apartment.jpg"
+              alt="Modern apartment building with balconies under a clear sky (illustrative)"
               sizes="(min-width:1024px) 34vw, 70vw"
               className="aspect-[3/4] w-[78%]"
               strength={4}
@@ -51,8 +51,8 @@ export default function Home() {
             <Reveal className="absolute -bottom-10 right-0 w-[52%] md:-bottom-16" delay={0.2} y={50}>
               <div className="relative aspect-video overflow-hidden border-[10px] border-paper bg-sand md:border-[14px]">
                 <Image
-                  src="/gallery/site-22.jpg"
-                  alt="Plots bounded by concrete kerbs with plantation"
+                  src="/assets/about-golden-field.jpg"
+                  alt="Open farmland under a golden setting sun (illustrative)"
                   fill
                   sizes="(min-width:1024px) 22vw, 40vw"
                   quality={90}
