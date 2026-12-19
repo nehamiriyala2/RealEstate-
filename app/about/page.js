@@ -123,20 +123,20 @@ export default function About() {
             </ul>
           </div>
 
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6 lg:col-start-7 lg:text-right">
-              <Heading text="Our *mission*" className="text-[clamp(2.5rem,6vw,5rem)] lg:flex lg:flex-wrap lg:justify-end" />
-            </div>
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+          <div className="grid gap-x-10 gap-y-8 lg:grid-cols-12 lg:items-center lg:gap-x-16">
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
               <ParallaxImage
                 src="/assets/landscape-field.jpg"
                 alt="Open green land under a clear sky (illustrative)"
-                sizes="(min-width:1024px) 40vw, 100vw"
-                className="aspect-[4/3] w-full"
+                sizes="(min-width:1280px) 480px, (min-width:1024px) 40vw, 100vw"
+                className="aspect-[4/3] w-full rounded-2xl lg:aspect-[4/5]"
                 strength={5}
               />
             </div>
-            <Reveal className="space-y-5 text-lg leading-[1.7] text-stone lg:col-span-6 lg:col-start-7">
+            <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-end">
+              <Heading text="Our *mission*" className="text-[clamp(2.5rem,6vw,5rem)]" />
+            </div>
+            <Reveal className="space-y-5 text-lg leading-[1.7] text-stone lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:self-start">
               <p className="display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-orange-deep">
                 Quality open plot ventures at affordable prices.
               </p>
