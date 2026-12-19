@@ -1,104 +1,138 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { Button, Heading } from "@/components/ui";
-import { stats } from "@/lib/data";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Button } from "@/components/ui";
+import SplitText from "@/components/SplitText";
 
-const quick = [
-  { label: "Open plots", href: "/services" },
-  { label: "Apartments", href: "/projects/heaven-hills" },
-  { label: "DTCP layouts", href: "/projects" },
-];
+const EASE = [0.16, 1, 0.3, 1];
+const words = ["plots", "farms", "futures", "homes"];
 
-/** Full-bleed residential hero with an overlapping facts bar, in the spirit of a real-estate agency landing page. */
+function RotatingWord() {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    const t = setInterval(() => setI((n) => (n + 1) % words.length), 2600);
+    return () => clearInterval(t);
+  }, [reduce]);
+  return (
+    <span aria-hidden="true" className="relative inline-block overflow-hidden pb-[0.14em] align-bottom italic text-gold">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={words[i]}
+          className="inline-block"
+          initial={{ y: "110%" }}
+          animate={{ y: 0 }}
+          exit={{ y: "-110%" }}
+          transition={{ duration: 0.8, ease: EASE }}
+        >
+          {words[i]}.
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
 export default function HomeHero() {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
+  const leftY = useTransform(scrollYProgress, [0, 1], ["0%", "-35%"]);
+  const rightY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
+  const p = (v) => (reduce ? 0 : v);
 
   return (
-    <section ref={ref} className="relative isolate bg-ivory pb-24 md:pb-28">
-      <div className="relative isolate min-h-[min(720px,calc(100svh-88px))] overflow-hidden bg-ink">
-        <motion.div className="absolute inset-[-4%]" style={{ y: reduce ? 0 : y }}>
+    <section ref={ref} className="relative isolate flex h-[calc(100svh-5.2rem)] min-h-[560px] items-center justify-center overflow-hidden bg-ink text-ivory">
+      <motion.div className="absolute inset-[-2%]" style={{ y: p(bgY) }}>
+        <div className="kenburns absolute inset-0">
           <Image
-            src="/assets/hero-residence.jpg"
-            alt="Modern white residence with glass balconies beside a turquoise pool (illustrative photograph)"
+            src="/assets/about-golden-field.jpg"
+            alt="Golden farmland stretching to the horizon at sunset (illustrative photograph)"
             fill
             priority
-            quality={95}
+            quality={90}
             sizes="100vw"
-            className="object-cover object-[60%_50%]"
+            className="object-cover"
           />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/45 to-ink/5" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
-
-        <div className="container-x relative flex min-h-[inherit] items-center py-20 md:py-28">
-          <div className="max-w-2xl text-ivory">
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-gold"
-            >
-              <span className="h-px w-10 bg-gold" /> SH Infra Projects · Hyderabad
-            </motion.p>
-            <Heading
-              as="h1"
-              text="Find the land, and the home, *you will grow into.*"
-              className="text-[clamp(2.6rem,6.2vw,5.6rem)] [&_.italic]:text-gold"
-              delay={0.15}
-            />
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-ivory/85">
-                Affordable open plots and apartments in growth corridors around Hyderabad, with clear boundaries and honest pricing.
-              </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Button href="/projects" variant="primary">View projects</Button>
-                <Button href="/about" variant="ghost">Our story</Button>
-              </div>
-              <ul className="mt-8 flex flex-wrap gap-2">
-                {quick.map((q) => (
-                  <li key={q.label}>
-                    <Link
-                      href={q.href}
-                      className="inline-block rounded-full border border-ivory/35 bg-ink/25 px-4 py-1.5 text-sm text-ivory backdrop-blur transition-colors hover:border-gold hover:text-gold"
-                    >
-                      {q.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </div>
         </div>
-      </div>
+      </motion.div>
+      <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/35 to-ink/80" />
 
-      {/* Overlapping facts bar */}
-      <div className="container-x relative z-10 -mt-14 md:-mt-16">
-        <motion.dl
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-2 divide-x divide-line rounded-2xl border border-line bg-paper shadow-[0_30px_60px_-30px_rgba(59,44,34,0.35)] md:grid-cols-4"
+      {/* Floating cards, sliding in from the screen edges */}
+      <motion.div
+        aria-hidden="true"
+        className="absolute bottom-[14%] left-6 hidden w-[14vw] max-w-[250px] xl:block"
+        style={{ y: p(leftY) }}
+      >
+        <motion.div
+          initial={{ x: "-140%", opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 1.5, delay: 0.9, ease: EASE }}
+          className="relative aspect-[3/4] overflow-hidden rounded-2xl border-[6px] border-paper/90 shadow-2xl"
         >
-          {stats.map((s) => (
-            <div key={s.label} className="flex flex-col px-5 py-6 md:px-8 md:py-8 [&:nth-child(n+3)]:border-t [&:nth-child(n+3)]:border-line md:[&:nth-child(n+3)]:border-t-0">
-              <dd className="display order-1 text-4xl font-light text-orange-deep md:text-5xl">
-                {s.value.toLocaleString("en-IN")}{s.suffix}
-              </dd>
-              <dt className="order-2 mt-1 text-sm text-stone">{s.label}</dt>
-            </div>
-          ))}
-        </motion.dl>
+          <Image src="/assets/residence-exterior.jpg" alt="" fill sizes="250px" quality={85} className="object-cover" />
+        </motion.div>
+      </motion.div>
+      <motion.div
+        aria-hidden="true"
+        className="absolute right-6 top-[12%] hidden w-[17vw] max-w-[300px] xl:block"
+        style={{ y: p(rightY) }}
+      >
+        <motion.div
+          initial={{ x: "140%", opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 1.5, delay: 1.1, ease: EASE }}
+          className="relative aspect-[4/3] overflow-hidden rounded-2xl border-[6px] border-paper/90 shadow-2xl"
+        >
+          <Image src="/assets/interior-living.jpg" alt="" fill sizes="300px" quality={85} className="object-cover" />
+        </motion.div>
+      </motion.div>
+
+      <motion.div className="container-x relative text-center" style={{ y: p(textY) }}>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: EASE }}
+          className="mb-6 flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.26em] text-gold"
+        >
+          <span className="h-px w-10 bg-gold" /> SH Infra Projects · Hyderabad <span className="h-px w-10 bg-gold" />
+        </motion.p>
+        <SplitText
+          as="h1"
+          immediate
+          delay={0.2}
+          label="Where families find their plots, farms, futures and homes."
+          text="Where families find their"
+          className="h-hero mx-auto max-w-[16ch] sm:max-w-none"
+        >
+          <br aria-hidden="true" />
+          <RotatingWord />
+        </SplitText>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1, ease: EASE }}
+        >
+          <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ivory/85">
+            Affordable open plots in growth corridors around Hyderabad, laid out with clear boundaries and priced for
+            ordinary families.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Button href="/projects" variant="primary">View projects</Button>
+            <Button href="/about" variant="ghost">Our story</Button>
+          </div>
+        </motion.div>
+      </motion.div>
+
+      <div className="absolute inset-x-0 bottom-5 flex flex-col items-center gap-2 text-[0.7rem] uppercase tracking-[0.3em] text-ivory/80" aria-hidden="true">
+        Scroll
+        <span className="relative block h-10 w-px overflow-hidden bg-ivory/30">
+          <span className="scroll-cue absolute inset-0 bg-gold" />
+        </span>
       </div>
     </section>
   );

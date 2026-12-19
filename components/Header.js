@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { nav, company } from "@/lib/data";
-import { Arrow } from "@/components/ui";
 
 export default function Header() {
   const pathname = usePathname();
@@ -28,8 +27,8 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b-2 border-orange/80 bg-ivory text-charcoal transition-[padding,box-shadow] duration-500 ${
-        compact ? "py-2.5 shadow-[0_10px_30px_-18px_rgba(48,44,40,0.3)]" : "py-4"
+      className={`sticky top-0 z-50 border-b border-line bg-paper text-charcoal transition-[padding,box-shadow,background-color] duration-500 ${
+        compact ? "bg-paper/90 py-2.5 shadow-[0_10px_30px_-18px_rgba(48,44,40,0.3)] backdrop-blur-md" : "py-4"
       }`}
     >
       <div className="container-x flex items-center justify-between gap-6">
@@ -65,15 +64,6 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/projects"
-            className="group hidden items-center gap-2.5 rounded-full bg-orange py-2.5 pl-6 pr-2.5 text-sm font-medium text-white transition-colors duration-500 hover:bg-orange-deep md:inline-flex"
-          >
-            Explore Projects
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-ivory transition-transform duration-500 group-hover:-rotate-45">
-              <Arrow className="h-4 w-4" />
-            </span>
-          </Link>
           <button
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
@@ -120,16 +110,6 @@ export default function Header() {
               ))}
             </nav>
             <div>
-              <Link
-                href="/projects"
-                onClick={() => setOpen(false)}
-                className="inline-flex items-center gap-3 rounded-full bg-orange py-3 pl-7 pr-3 font-medium text-white"
-              >
-                Explore Projects
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-ivory">
-                  <Arrow className="h-4 w-4" />
-                </span>
-              </Link>
               <p className="mt-6 text-sm leading-relaxed text-charcoal/60">{company.address.join(", ")}</p>
             </div>
           </motion.div>

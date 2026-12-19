@@ -27,7 +27,7 @@ export default function Services() {
                   />
                 </div>
                 <div className={`lg:col-span-4 ${even ? "lg:col-start-9" : "lg:order-1 lg:col-start-1"}`}>
-                  <Heading as="h2" text={s.title} className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+                  <Heading as="h2" text={s.title} className="text-[clamp(2.5rem,6vw,5rem)]" />
                   <Reveal delay={0.15}>
                     <p className="mt-6 max-w-md text-lg text-stone">{s.text}</p>
                     <div className="mt-8"><Button href="/projects" variant="outline">See projects</Button></div>

@@ -63,7 +63,7 @@ export default function ProjectIndex() {
                 </div>
                 <div className="grid items-center gap-3 lg:grid-cols-12">
                   <StatusMark status={p.status} className="lg:col-span-2" />
-                  <h2 className="display text-[clamp(2.3rem,4.4vw,4.4rem)] transition-all duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-5 group-hover:italic lg:col-span-6">
+                  <h2 className="display text-[clamp(2.5rem,6vw,5rem)] transition-all duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-5 group-hover:italic lg:col-span-6">
                     {p.name}
                   </h2>
                   <div className="text-stone lg:col-span-3">

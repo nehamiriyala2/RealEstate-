@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { nav, company } from "@/lib/data";
-import { Reveal } from "@/components/ui";
+import { Reveal, Button } from "@/components/ui";
 
 export default function Footer() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&output=embed`;
@@ -71,12 +71,10 @@ export default function Footer() {
                   src={mapSrc}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="absolute inset-0 h-full w-full border-0 grayscale-[0.8] contrast-[1.05]"
+                  className="absolute inset-0 h-full w-full border-0 "
                 />
               </div>
-              <a href={mapLink} target="_blank" rel="noopener noreferrer" className="link-underline mt-3 inline-block pb-0.5 text-sm text-gold">
-                Open in Google Maps
-              </a>
+              <div className="mt-4"><Button href={mapLink} variant="ghost" target="_blank" rel="noopener noreferrer">Open in Google Maps</Button></div>
             </div>
           </div>
         </div>

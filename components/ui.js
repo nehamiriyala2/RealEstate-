@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import SplitText from "@/components/SplitText";
 import { useEffect, useRef, useState } from "react";
 import {
   motion,
@@ -21,84 +22,47 @@ export const Arrow = ({ className = "" }) => (
 );
 
 export function Button({ href, variant = "primary", children, className = "", ...rest }) {
+  const wrap = useRef(null);
+  const reduce = useReducedMotion();
+  // Subtle magnetic pull toward the cursor (transform only, fine pointers only).
+  const move = (e) => {
+    if (reduce || e.pointerType === "touch" || !wrap.current) return;
+    const r = wrap.current.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) * 0.18;
+    const y = (e.clientY - (r.top + r.height / 2)) * 0.28;
+    wrap.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  };
+  const leave = () => {
+    if (wrap.current) wrap.current.style.transform = "";
+  };
   const cls = `btn btn-${variant} ${className}`;
   const inner = (
     <>
       <span>{children}</span>
-      <span className="btn-icon">
+      <span className="btn-icon" aria-hidden="true">
+        <Arrow />
         <Arrow />
       </span>
     </>
   );
-  if (href) {
-    return (
-      <Link href={href} className={cls} {...rest}>
-        {inner}
-      </Link>
-    );
-  }
   return (
-    <button className={cls} {...rest}>
-      {inner}
-    </button>
+    <span ref={wrap} className="btn-magnet" onPointerMove={move} onPointerLeave={leave}>
+      {href ? (
+        <Link href={href} className={cls} {...rest}>
+          {inner}
+        </Link>
+      ) : (
+        <button className={cls} {...rest}>
+          {inner}
+        </button>
+      )}
+    </span>
   );
 }
 
-/**
- * Headline with a masked word-by-word reveal.
- * Wrap words in *asterisks* to set them in italic: "Every common person deserves *a piece of land.*"
- */
-export function Heading({ as: Tag = "h2", text, className = "", delay = 0, dropcap = false }) {
-  const plain = text.replace(/\*/g, "");
-  const words = text
-    .split(/(\*[^*]+\*)/)
-    .filter(Boolean)
-    .flatMap((part) => {
-      const italic = part.startsWith("*");
-      return part
-        .replace(/\*/g, "")
-        .split(" ")
-        .filter(Boolean)
-        .map((w) => ({ w, italic }));
-    });
-  // Oversized decorative first letter: floats left across two lines, the rest of the word follows it.
-  let cap = null;
-  if (dropcap && words.length) {
-    cap = words[0].w[0];
-    words[0] = { ...words[0], w: words[0].w.slice(1) };
-  }
-  return (
-    <Tag className={`display ${className}`} aria-label={plain}>
-      {cap && (
-        <motion.span
-          aria-hidden="true"
-          className="float-left mr-[0.06em] mt-[0.02em] block text-[2.5em] font-medium italic leading-[0.74] text-orange"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, delay, ease: EASE }}
-        >
-          {cap}
-        </motion.span>
-      )}
-      {words.map(({ w, italic }, i) => (
-        <span
-          key={i}
-          aria-hidden="true"
-          className="mr-[0.22em] inline-block overflow-hidden pb-[0.14em] pr-[0.04em] pt-[0.08em] -mb-[0.14em] -mt-[0.08em] align-bottom"
-        >
-          <motion.span
-            className={`inline-block ${italic ? "italic" : ""}`}
-            initial={{ y: "112%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-            transition={{ duration: 1.15, delay: delay + i * 0.045, ease: EASE }}
-          >
-            {w}
-          </motion.span>
-        </span>
-      ))}
-    </Tag>
-  );
+/** Section/page heading: masked word-by-word reveal (see SplitText). */
+export function Heading(props) {
+  return <SplitText {...props} />;
 }
 
 export function Reveal({ children, delay = 0, className = "", y = 28 }) {
@@ -158,7 +122,7 @@ export function ParallaxImage({
   );
 }
 
-export function Counter({ to, suffix = "", duration = 2.4 }) {
+export function CountUp({ to, suffix = "", duration = 2.4 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduce = useReducedMotion();
@@ -180,6 +144,8 @@ export function Counter({ to, suffix = "", duration = 2.4 }) {
     </span>
   );
 }
+
+export const Counter = CountUp;
 
 /** Words light up as you scroll through the paragraph. */
 export function ScrollWords({ text, className = "" }) {
@@ -236,7 +202,7 @@ export function PageIntro({ title, intro, className = "" }) {
         <Heading
           as="h1"
           text={title}
-          className="text-[clamp(2.3rem,4.4vw,4.4rem)] md:col-span-8"
+          className="text-[clamp(2.5rem,6vw,5rem)] md:col-span-8"
           delay={0.1}
         />
         <Reveal className="md:col-span-4 md:pb-3" delay={0.5}>

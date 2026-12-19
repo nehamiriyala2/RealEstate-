@@ -46,7 +46,7 @@ export function ShowcaseBleed({ p }) {
       <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-ink/30" />
       <div className="container-x absolute inset-x-0 bottom-0 pb-10 md:pb-16">
         <StatusMark status={p.status} tone="light" />
-        <Heading as="h3" text={p.name} className="mt-3 text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+        <Heading as="h3" text={p.name} className="mt-3 text-[clamp(2.5rem,6vw,5rem)]" />
         <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
           <Facts p={p} tone="light" />
           <ViewLink p={p} tone="light" />
@@ -62,7 +62,7 @@ export function ShowcaseSplit({ p }) {
     <article className="container-x grid items-center gap-10 py-20 md:py-20 lg:grid-cols-12 lg:gap-8">
       <div className="order-2 lg:order-1 lg:col-span-5">
         <Reveal><StatusMark status={p.status} /></Reveal>
-        <Heading as="h3" text={p.name} className="mt-4 text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+        <Heading as="h3" text={p.name} className="mt-4 text-[clamp(2.5rem,6vw,5rem)]" />
         <Reveal delay={0.1} className="mt-8 space-y-7">
           <Facts p={p} />
           <ViewLink p={p} />
@@ -85,7 +85,7 @@ export function ShowcaseOffset({ p }) {
         </div>
         <div className="lg:col-span-4 lg:col-start-9 lg:-translate-y-10">
           <Reveal><StatusMark status={p.status} /></Reveal>
-          <Heading as="h3" text={p.name} className="mt-4 text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+          <Heading as="h3" text={p.name} className="mt-4 text-[clamp(2.5rem,6vw,5rem)]" />
           <Reveal delay={0.1} className="mt-8 space-y-7">
             <p className="max-w-md text-stone">A completed open plot development of {p.acres} acres.</p>
             <Facts p={p} />
@@ -106,7 +106,7 @@ export function ShowcaseRow({ p }) {
         className="group grid items-center gap-4 border-y border-line py-10 md:grid-cols-12 md:py-14"
       >
         <StatusMark status={p.status} className="md:col-span-2" />
-        <h3 className="display text-[clamp(2.3rem,4.4vw,4.4rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4 md:col-span-6">
+        <h3 className="display text-[clamp(2.5rem,6vw,5rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4 md:col-span-6">
           {p.name}
         </h3>
         <p className="text-stone md:col-span-3">{p.acres} acres &middot; {p.scope}</p>

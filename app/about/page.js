@@ -42,7 +42,7 @@ export default function About() {
           </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          <Heading text="Our *story*" className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+          <Heading text="Our *story*" className="text-[clamp(2.5rem,6vw,5rem)]" />
           <div className="mt-10 space-y-6 text-xl leading-[1.7] text-charcoal/85">
             <Reveal>
               <p>
@@ -62,7 +62,7 @@ export default function About() {
             {[["500", "+", "Plots sold"], ["4", "", "Projects"], ["64", "", "Acres"]].map(([v, s, l], i) => (
               <div key={l} className={`flex flex-col py-8 ${i ? "border-l border-line pl-6" : ""}`}>
                 <dt className="order-2 text-sm text-stone">{l}</dt>
-                <dd className="display text-[clamp(2.3rem,4.4vw,4.4rem)] text-orange-deep"><Counter to={Number(v)} suffix={s} /></dd>
+                <dd className="display text-[clamp(2.5rem,6vw,5rem)] text-orange-deep"><Counter to={Number(v)} suffix={s} /></dd>
               </div>
             ))}
           </dl>
@@ -73,7 +73,7 @@ export default function About() {
       <section className="bg-sand text-charcoal">
         <div className="container-x grid gap-14 py-16 md:py-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Heading text="A message from *the Chairman*" className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+            <Heading text="A message from *the Chairman*" className="text-[clamp(2.5rem,6vw,5rem)]" />
             <div className="mt-10 border-l border-orange pl-6">
               <p className="display text-3xl">{company.chairman}</p>
               <p className="text-charcoal/65">Chairman</p>
@@ -102,7 +102,7 @@ export default function About() {
         <div className="container-x space-y-28 md:space-y-44">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Heading text="Our *vision*" className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+              <Heading text="Our *vision*" className="text-[clamp(2.5rem,6vw,5rem)]" />
               <Reveal delay={0.1}>
                 <p className="display mt-8 max-w-xl text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-orange-deep">
                   Making land ownership a reality for everyone.
@@ -125,7 +125,7 @@ export default function About() {
 
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6 lg:col-start-7 lg:text-right">
-              <Heading text="Our *mission*" className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:flex lg:flex-wrap lg:justify-end" />
+              <Heading text="Our *mission*" className="text-[clamp(2.5rem,6vw,5rem)] lg:flex lg:flex-wrap lg:justify-end" />
             </div>
             <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
               <ParallaxImage
@@ -157,14 +157,14 @@ export default function About() {
       {/* Goals 2030 */}
       <section className="bg-sand py-16 md:py-24">
         <div className="container-x">
-          <Heading text="Where we want to be by *December 2030*" className="max-w-4xl text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+          <Heading text="Where we want to be by *December 2030*" className="max-w-4xl text-[clamp(2.5rem,6vw,5rem)]" />
           <div className="mt-10 grid gap-px bg-walnut/15 md:grid-cols-2">
             {[
               [2000, "Associates", "A strong marketing network across emerging destinations."],
               [500, "Acres", "Our target land bank."],
             ].map(([n, l, d]) => (
               <Reveal key={l} className="bg-sand py-10 md:px-10 md:py-14 md:first:pl-0">
-                <p className="display text-[clamp(2.3rem,4.4vw,4.4rem)] font-light leading-none text-orange-deep">
+                <p className="display text-[clamp(2.5rem,6vw,5rem)] font-light leading-none text-orange-deep">
                   <Counter to={n} suffix="+" />
                 </p>
                 <p className="mt-5 text-xl font-medium">{l}</p>
@@ -178,7 +178,7 @@ export default function About() {
       {/* Registrations */}
       <section className="bg-ivory py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-12">
-          <Heading text="Registrations *and certifications*" className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:col-span-5" />
+          <Heading text="Registrations *and certifications*" className="text-[clamp(2.5rem,6vw,5rem)] lg:col-span-5" />
           <dl className="lg:col-span-6 lg:col-start-7">
             {registrations.map(([k, v]) => (
               <div key={k} className="grid gap-1 border-t border-line py-6 last:border-b md:grid-cols-3 md:gap-6">

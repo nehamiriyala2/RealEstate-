@@ -36,7 +36,7 @@ export default async function ProjectPage({ params }) {
           <Arrow className="h-4 w-4 rotate-180" /> All projects
         </Link>
         <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <Heading as="h1" text={p.name} className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:col-span-9" delay={0.1} />
+          <Heading as="h1" text={p.name} className="text-[clamp(2.5rem,6vw,5rem)] lg:col-span-9" delay={0.1} />
           <Reveal delay={0.5} className="lg:col-span-3 lg:pb-4 lg:text-right">
             <StatusMark status={p.status} />
           </Reveal>
@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }) {
 
       {/* Overview, built only from confirmed facts */}
       <section className="container-x grid gap-10 py-16 md:py-16 lg:grid-cols-12">
-        <Heading text="Overview" className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:col-span-4" />
+        <Heading text="Overview" className="text-[clamp(2.5rem,6vw,5rem)] lg:col-span-4" />
         <Reveal className="max-w-2xl space-y-5 text-xl leading-[1.7] text-charcoal/85 lg:col-span-7 lg:col-start-6">
           <p>
             {p.name} is a {p.acres}-acre {p.scope.toLowerCase().replace("dtcp", "DTCP")} by {company.short}.
@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }) {
       {p.amenities.length > 0 && (
         <section className="bg-sand py-20 md:py-28">
           <div className="container-x grid gap-10 lg:grid-cols-12">
-            <Heading text="Amenities" className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:col-span-4" />
+            <Heading text="Amenities" className="text-[clamp(2.5rem,6vw,5rem)] lg:col-span-4" />
             <ul className="lg:col-span-7 lg:col-start-6">
               {p.amenities.map((a) => (
                 <li key={a} className="border-t border-walnut/15 py-4 text-lg last:border-b">{a}</li>
@@ -96,7 +96,7 @@ export default async function ProjectPage({ params }) {
       {/* Staggered photographs from the gallery */}
       <section className="container-x py-16 md:py-28">
         <div className="mb-10 flex items-end justify-between gap-6">
-          <Heading text={p.illustrative ? "Architecture *and interiors*" : "Site *photographs*"} className="text-[clamp(2.3rem,4.4vw,4.4rem)]" />
+          <Heading text={p.illustrative ? "Architecture *and interiors*" : "Site *photographs*"} className="text-[clamp(2.5rem,6vw,5rem)]" />
           {!p.illustrative && <Link href="/gallery" className="link-underline hidden pb-0.5 text-orange-deep md:block">Open the full gallery</Link>}
         </div>
         <div className="grid items-start gap-5 md:grid-cols-12">
@@ -127,9 +127,9 @@ export default async function ProjectPage({ params }) {
       {/* Enquiry */}
       <section className="bg-orange py-16 text-white md:py-20">
         <div className="container-x grid items-end gap-10 lg:grid-cols-12">
-          <Heading text={`Interested in *${p.name}?*`} className="text-[clamp(2.3rem,4.4vw,4.4rem)] lg:col-span-8" />
+          <Heading text={`Interested in *${p.name}?*`} className="text-[clamp(2.5rem,6vw,5rem)] lg:col-span-8" />
           <Reveal className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <Button href="#contact" variant="dark">Make an enquiry</Button>
+            <Button href="/projects" variant="dark">See every project</Button>
           </Reveal>
         </div>
       </section>
@@ -138,7 +138,7 @@ export default async function ProjectPage({ params }) {
         <div className="container-x flex items-center justify-between gap-6">
           <div>
             <p className="text-sm text-stone">Next project</p>
-            <p className="display mt-2 text-[clamp(2.3rem,4.4vw,4.4rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4 group-hover:italic">
+            <p className="display mt-2 text-[clamp(2.5rem,6vw,5rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4 group-hover:italic">
               {next.name}
             </p>
           </div>
