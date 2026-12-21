@@ -40,7 +40,6 @@ export default function ProjectsGrid() {
           </AnimatePresence>
         </ul>
       </LayoutGroup>
-      <p className="mt-8 text-xs text-stone">Photographs are illustrative and not of SH Infra project sites.</p>
     </section>
   );
 }

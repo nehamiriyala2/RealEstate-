@@ -22,7 +22,6 @@ export default function ProjectCards() {
           ))}
         </ul>
       </div>
-      <p className="mt-6 text-xs text-stone">Photographs are illustrative and not of SH Infra project sites.</p>
     </div>
   );
 }

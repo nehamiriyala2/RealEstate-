@@ -119,9 +119,6 @@ export default async function ProjectPage({ params }) {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-sm text-stone">
-          {p.illustrative ? "Illustrative land photography, not final project imagery." : "Photographs from the SH Infra site gallery."}
-        </p>
       </section>
 
       {/* Enquiry */}
