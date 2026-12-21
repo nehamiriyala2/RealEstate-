@@ -212,7 +212,7 @@ export function StatusMark({ status, tone = "dark", className = "" }) {
 /** Opening block for inner pages: big headline, supporting copy, hairline. Image is supplied by each page. */
 export function PageIntro({ title, intro, className = "" }) {
   return (
-    <section className={`container-x pt-10 md:pt-14 ${className}`}>
+    <section className={`container-x pb-10 pt-10 md:pb-14 md:pt-14 ${className}`}>
       <div className="grid gap-10 md:grid-cols-12 md:items-end">
         <Heading
           as="h1"

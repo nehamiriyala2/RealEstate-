@@ -42,7 +42,7 @@ export default function SplitText({
   // Watch the whole heading (not each clipped word) so the reveal always fires, whatever the word boxes look like.
   const ref = useRef(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
-  const trigger = { animate: { y: immediate || seen ? 0 : "112%" } };
+  const trigger = { animate: { y: immediate || seen ? 0 : "140%" } };
 
   return (
     <Tag ref={ref} className={`display ${className}`} aria-label={plain}>
@@ -61,11 +61,11 @@ export default function SplitText({
         <span
           key={i}
           aria-hidden="true"
-          className="mr-[0.22em] inline-block overflow-hidden pb-[0.14em] pr-[0.04em] pt-[0.08em] -mb-[0.14em] -mt-[0.08em] align-bottom"
+          className="mr-[0.22em] inline-block overflow-hidden pb-[0.32em] pr-[0.04em] pt-[0.08em] -mb-[0.32em] -mt-[0.08em] align-bottom"
         >
           <motion.span
             className={`inline-block ${italic ? "italic" : ""}`}
-            initial={{ y: "112%" }}
+            initial={{ y: "140%" }}
             {...trigger}
             transition={{ duration: 1.15, delay: delay + i * stagger, ease: EASE }}
           >

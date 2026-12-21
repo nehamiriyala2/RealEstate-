@@ -93,30 +93,49 @@ export default async function ProjectPage({ params }) {
         </section>
       )}
 
+      {p.brochure && (
+        <section className="container-x py-16 md:py-24">
+          <Heading text="Project *brochure*" className="mb-10 text-[clamp(2.5rem,6vw,5rem)]" />
+          <div className="grid gap-6 md:grid-cols-2 md:gap-10">
+            {p.brochure.map((src, k) => (
+              <a
+                key={src}
+                href={src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lift block overflow-hidden rounded-2xl border border-gold/60 bg-paper p-2 shadow-sm"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt={`${p.name} brochure page ${k + 1}`}
+                  width={1700}
+                  height={2200}
+                  loading="lazy"
+                  className="h-auto w-full rounded-xl"
+                />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Staggered photographs from the gallery */}
       <section className="container-x py-16 md:py-28">
         <div className="mb-10 flex items-end justify-between gap-6">
           <Heading text={p.illustrative ? "The *land* and surroundings" : "Site *photographs*"} className="text-[clamp(2.5rem,6vw,5rem)]" />
           {!p.illustrative && <Link href="/gallery" className="link-underline hidden pb-0.5 text-orange-deep md:block">Open the full gallery</Link>}
         </div>
-        <div className="grid items-start gap-5 md:grid-cols-12">
+        <div className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {p.photos.map((src, k) => (
-            <div
+            <ParallaxImage
               key={src}
-              className={[
-                "md:col-span-6 md:col-start-1",
-                "md:col-span-5 md:col-start-8 md:mt-24",
-                "md:col-span-6 md:col-start-3 md:-mt-6",
-              ][k]}
-            >
-              <ParallaxImage
-                src={src}
-                alt={`${p.name} site photograph ${k + 1}`}
-                sizes="(min-width:768px) 48vw, 100vw"
-                className={src.includes("site-17") ? "aspect-[9/16] w-full max-w-[320px]" : "aspect-video w-full"}
-                strength={3}
-              />
-            </div>
+              src={src}
+              alt={`${p.name} site photograph ${k + 1}`}
+              sizes="(min-width:1024px) 32vw, (min-width:640px) 48vw, 100vw"
+              className="aspect-[4/3] w-full rounded-2xl"
+              strength={3}
+            />
           ))}
         </div>
       </section>

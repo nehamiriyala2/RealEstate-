@@ -9,7 +9,7 @@ const slots = {
   "heaven-hills": { src: images.heavenHills, alt: "Apartment buildings with landscaped gardens at golden hour" },
   "hill-view-township": { src: images.hillView, alt: "Planned layout seen from above" },
   "golden-farms": { src: images.goldenFarms, alt: "Palm-lined road beside green plots at sunset" },
-  "golden-farms-phase-1": { src: images.goldenFarms2, alt: "Aerial view of a layout with roads and farmland" },
+  "golden-farms-phase-1": { src: "/golden-phase-1/resort.webp", alt: "Resort-style lawn and pool at Golden Farms Phase 1", pos: "object-[center_52%]" },
 };
 
 /** The one project card, used on Home and Projects. 3:2 image, status top-left, arrow bottom-right. */
@@ -24,7 +24,7 @@ export default function ProjectCard({ project: p, index = 0, sizes }) {
             alt={img.alt}
             fill
             sizes={sizes || "(min-width:1280px) 624px, (min-width:768px) 48vw, 100vw"}
-            className="object-cover object-[center_60%] transition-transform duration-[800ms] ease-out group-hover:scale-105"
+            className={`object-cover ${img.pos || "object-[center_60%]"} transition-transform duration-[800ms] ease-out group-hover:scale-105`}
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/80 to-transparent" />
           <div className="absolute left-5 top-5 rounded-full bg-paper/90 px-4 py-1.5 backdrop-blur">
