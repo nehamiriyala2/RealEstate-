@@ -93,29 +93,36 @@ export default async function ProjectPage({ params }) {
         </section>
       )}
 
-      {p.brochure && (
-        <section className="container-x py-16 md:py-24">
-          <Heading text="Project *brochure*" className="mb-10 text-[clamp(2.5rem,6vw,5rem)]" />
-          <div className="grid gap-6 md:grid-cols-2 md:gap-10">
-            {p.brochure.map((src, k) => (
-              <a
-                key={src}
-                href={src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lift block overflow-hidden rounded-2xl border border-gold/60 bg-paper p-2 shadow-sm"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={src}
-                  alt={`${p.name} brochure page ${k + 1}`}
-                  width={1700}
-                  height={2200}
-                  loading="lazy"
-                  className="h-auto w-full rounded-xl"
-                />
-              </a>
+      {p.highlights && (
+        <section className="container-x grid gap-10 py-16 md:py-20 lg:grid-cols-12">
+          <Heading text="Location *highlights*" className="text-[clamp(2.5rem,6vw,5rem)] lg:col-span-4" />
+          <ul className="lg:col-span-7 lg:col-start-6">
+            {p.highlights.map((h) => (
+              <li key={h} className="border-t border-line py-3.5 text-lg last:border-b">{h}</li>
             ))}
+          </ul>
+        </section>
+      )}
+
+      {p.brochure && (
+        <section className="container-x pb-4 pt-2 md:pb-8">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-gold/50 bg-sand p-6 md:flex-row md:items-center md:p-8">
+            <div>
+              <h2 className="display text-3xl md:text-4xl">Project <span className="italic">brochure</span></h2>
+              <p className="mt-1 text-stone">Download the brochure for full details, pricing and the location map.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {p.brochure.map((src, k) => (
+                <Button
+                  key={src}
+                  href={src}
+                  variant={k === 0 ? "primary" : "outline"}
+                  download={`Golden-Farms-Phase-1-Brochure-${k + 1}.webp`}
+                >
+                  {k === 0 ? "Download brochure" : "Download amenities & map"}
+                </Button>
+              ))}
+            </div>
           </div>
         </section>
       )}
