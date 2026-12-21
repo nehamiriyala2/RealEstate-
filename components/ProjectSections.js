@@ -171,31 +171,25 @@ export function HighlightsGrid({ items }) {
 }
 
 /* --------------------------------------------------------------- brochure */
-export function BrochureCards({ pages, previews = [], slug, name }) {
-  const copy = [
-    { title: "Project brochure", button: "Download brochure", variant: "primary" },
-    { title: "Amenities & map", button: "Download amenities & map", variant: "outline" },
-  ];
+export function BrochureCards({ pdf, previews = [], name }) {
   return (
-    <div className="grid gap-5 md:grid-cols-2 md:gap-8">
-      {pages.map((src, k) => {
-        const c = copy[k] || copy[1];
-        return (
-          <div key={src} className={`${CARD} flex items-center gap-5 p-4 md:gap-7 md:p-6`}>
-            <div className="relative aspect-[3/2] w-32 shrink-0 overflow-hidden rounded-lg border border-gold/40 bg-sand shadow-md sm:w-44">
-              <SafeImage src={previews[k] || src} alt={`${name} ${c.title.toLowerCase()} preview`} fill sizes="176px" className="object-cover object-top" />
-            </div>
-            <div className="min-w-0">
-              <h3 className="display text-2xl text-ink md:text-3xl">{c.title}</h3>
-              <div className="mt-4">
-                <Button href={src} variant={c.variant} download={src.split("/").pop()}>
-                  {c.button}
-                </Button>
-              </div>
-            </div>
+    <div className={`${CARD} flex flex-col items-start gap-6 p-5 sm:flex-row sm:items-center md:gap-10 md:p-7`}>
+      <div className="flex shrink-0 gap-3">
+        {previews.map((src, k) => (
+          <div key={src} className="relative aspect-[3/2] w-36 overflow-hidden rounded-lg border border-gold/40 bg-sand shadow-md sm:w-44">
+            <SafeImage src={src} alt={`${name} brochure preview ${k + 1}`} fill sizes="176px" className="object-cover object-top" />
           </div>
-        );
-      })}
+        ))}
+      </div>
+      <div className="min-w-0">
+        <h3 className="display text-2xl text-ink md:text-3xl">Project brochure</h3>
+        <p className="mt-1 text-sm text-stone">PDF, includes amenities and the location map.</p>
+        <div className="mt-4">
+          <Button href={pdf} variant="primary" download={pdf.split("/").pop()}>
+            Download brochure
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

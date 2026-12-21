@@ -250,7 +250,7 @@ export default async function ProjectPage({ params }) {
               text="Download the brochure for full details, pricing and the location map."
               className="mb-10"
             />
-            <BrochureCards pages={p.brochure} previews={p.brochurePreviews} slug={p.slug} name={p.name} />
+            <BrochureCards pdf={p.brochure} previews={p.brochurePreviews} name={p.name} />
           </div>
         </section>
       )}
