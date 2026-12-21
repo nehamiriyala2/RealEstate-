@@ -20,7 +20,7 @@ export default function HomeHero() {
   const p = (v) => (reduce ? 0 : v);
 
   return (
-    <section ref={ref} className="relative isolate flex min-h-[max(560px,calc(100svh-5.2rem))] items-center justify-center overflow-hidden bg-ink text-ivory">
+    <section ref={ref} className="relative isolate flex min-h-[max(560px,calc(100svh-5.2rem))] items-center justify-center overflow-hidden bg-ink text-ivory dark-band">
       <motion.div className="absolute inset-[-2%]" style={{ y: p(bgY) }}>
         <div className="kenburns absolute inset-0">
           <SafeImage
@@ -30,19 +30,26 @@ export default function HomeHero() {
             priority
             quality={90}
             sizes="100vw"
-            className="object-cover"
+            className="object-cover [filter:saturate(1.25)_contrast(1.08)_brightness(1.08)]"
           />
         </div>
       </motion.div>
+      {/* Light, localised legibility scrim: the photograph stays bright and colourful. */}
       <div
         aria-hidden="true"
         className="absolute inset-0"
-        style={{ background: "linear-gradient(180deg, rgba(10,25,18,0.78) 0%, rgba(10,25,18,0.55) 45%, rgba(10,25,18,0.85) 100%)" }}
+        style={{ background: "linear-gradient(90deg, rgba(8,40,30,0.55) 0%, rgba(8,40,30,0.25) 45%, rgba(8,40,30,0) 75%)" }}
       />
       <div
         aria-hidden="true"
         className="absolute inset-0"
-        style={{ background: "radial-gradient(ellipse 60% 55% at 50% 50%, rgba(5,14,9,0.55) 0%, rgba(5,14,9,0.15) 60%, rgba(5,14,9,0.5) 100%)" }}
+        style={{ background: "radial-gradient(ellipse 58% 54% at 50% 52%, rgba(8,40,30,0.7) 0%, rgba(8,40,30,0.45) 55%, rgba(8,40,30,0) 100%)" }}
+      />
+      {/* Soft gold light accent */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 mix-blend-soft-light"
+        style={{ background: "radial-gradient(ellipse 45% 40% at 80% 12%, rgba(255,224,138,0.75) 0%, rgba(255,224,138,0) 70%)" }}
       />
 
       {/* Floating cards, sliding in from the screen edges */}
@@ -89,14 +96,14 @@ export default function HomeHero() {
           immediate
           delay={0.2}
           text="Every common person deserves *a piece of land.*"
-          className="h-hero mx-auto max-w-[14ch] font-semibold text-white [filter:drop-shadow(0_2px_20px_rgba(0,0,0,0.45))] sm:max-w-4xl [&_.italic]:bg-[linear-gradient(90deg,#F7DC8A,#E3B948,#F7DC8A)] [&_.italic]:bg-clip-text [&_.italic]:pr-[0.08em] [&_.italic]:font-semibold [&_.italic]:text-transparent"
+          className="h-hero mx-auto max-w-[14ch] font-semibold text-white [filter:drop-shadow(0_2px_18px_rgba(0,0,0,0.5))] sm:max-w-4xl [&_.italic]:bg-[linear-gradient(90deg,#FFE08A,#F2B632,#FFE08A)] [&_.italic]:font-bold"
         />
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1, ease: EASE }}
         >
-          <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)]">
+          <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">
             Making land ownership a reality for everyone. Affordable open plots in emerging growth corridors, with clear boundaries and budget-friendly prices.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">

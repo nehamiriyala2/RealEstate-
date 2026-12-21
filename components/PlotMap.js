@@ -6,8 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const TOTAL_SOLD = 500; // matches the "500+ plots sold" figure used across the site
 const SOLD_COLORS = [
-  { fill: "#b5532a", text: "#ffffff" }, // terracotta
-  { fill: "#c9a24b", text: "#1f1a17" }, // gold
+  { fill: "#c8501f", text: "#ffffff" }, // terracotta
+  { fill: "#d4a017", text: "#0b3d2e" }, // gold
 ];
 
 // Site-plan geometry (SVG units). Four quadrants split by a 30-wide main road cross; each quadrant has
@@ -125,7 +125,7 @@ export default function PlotMap() {
           className="absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              "linear-gradient(#231f1c 1px, transparent 1px), linear-gradient(90deg, #231f1c 1px, transparent 1px)",
+              "linear-gradient(#1a1a1a 1px, transparent 1px), linear-gradient(90deg, #1a1a1a 1px, transparent 1px)",
             backgroundSize: "64px 64px",
           }}
         />
@@ -149,19 +149,19 @@ export default function PlotMap() {
 
           <svg
             viewBox="0 0 800 616"
-            className="max-h-[50svh] w-full rounded-xl border border-gold/40 bg-paper shadow-[0_30px_60px_-34px_rgba(31,26,23,0.5)] lg:max-h-[78svh]"
+            className="max-h-[50svh] w-full rounded-xl border border-gold/40 bg-paper shadow-[0_30px_60px_-34px_rgba(11,61,46,0.5)] lg:max-h-[78svh]"
             role="img"
             aria-label="Site plan of a plotted layout with internal roads, numbered plots, a north arrow and a legend. Plots turn from available to sold as you scroll."
           >
             {/* Boundary and roads */}
-            <rect x="10" y="10" width="780" height="528" rx="4" fill="#e8dfcd" stroke="#8a6a22" strokeWidth="1.5" />
-            <rect x={x0 - 4} y={y0 - 4} width={x1 - x0 + 8} height={y1 - y0 + 8} fill="#f6efe1" />
-            <rect x={midX - road / 2} y={y0 - 4} width={road} height={y1 - y0 + 8} fill="#d6cab3" />
-            <rect x={x0 - 4} y={midY - road / 2} width={x1 - x0 + 8} height={road} fill="#d6cab3" />
+            <rect x="10" y="10" width="780" height="528" rx="4" fill="#f6e9c8" stroke="#8a6508" strokeWidth="1.5" />
+            <rect x={x0 - 4} y={y0 - 4} width={x1 - x0 + 8} height={y1 - y0 + 8} fill="#fff6e3" />
+            <rect x={midX - road / 2} y={y0 - 4} width={road} height={y1 - y0 + 8} fill="#e6d7ae" />
+            <rect x={x0 - 4} y={midY - road / 2} width={x1 - x0 + 8} height={road} fill="#e6d7ae" />
             <line x1={midX} y1={y0} x2={midX} y2={y1} stroke="#fbf7f0" strokeWidth="1.2" strokeDasharray="9 7" />
             <line x1={x0} y1={midY} x2={x1} y2={midY} stroke="#fbf7f0" strokeWidth="1.2" strokeDasharray="9 7" />
-            <text x={midX} y={y0 + 108} fontSize="9" letterSpacing="1.5" fill="#6b6259" textAnchor="middle" transform={`rotate(-90 ${midX} ${y0 + 108})`}>40 FT WIDE ROAD</text>
-            <text x={x0 + 108} y={midY + 3} fontSize="9" letterSpacing="1.5" fill="#6b6259" textAnchor="middle">40 FT WIDE ROAD</text>
+            <text x={midX} y={y0 + 108} fontSize="9" letterSpacing="1.5" fill="#4a4a4a" textAnchor="middle" transform={`rotate(-90 ${midX} ${y0 + 108})`}>40 FT WIDE ROAD</text>
+            <text x={x0 + 108} y={midY + 3} fontSize="9" letterSpacing="1.5" fill="#4a4a4a" textAnchor="middle">40 FT WIDE ROAD</text>
 
             {/* Plots */}
             {plots.map((pl) => (
@@ -173,7 +173,7 @@ export default function PlotMap() {
                   height={pl.h}
                   rx="1.5"
                   fill="#fffdf8"
-                  stroke={pl.corner ? "#8a6a22" : "#9a8e7c"}
+                  stroke={pl.corner ? "#8a6508" : "#9a8e7c"}
                   strokeWidth={pl.corner ? 1.4 : 0.8}
                 />
                 <rect
@@ -202,22 +202,22 @@ export default function PlotMap() {
             ))}
 
             {/* Legend */}
-            <g transform="translate(36 578)" fontSize="13" fill="#231f1c">
+            <g transform="translate(36 578)" fontSize="13" fill="#1a1a1a">
               <rect x="0" y="-11" width="22" height="16" rx="2" fill="#fffdf8" stroke="#9a8e7c" />
               <text x="30" y="2">Available</text>
-              <rect x="124" y="-11" width="11" height="16" rx="2" fill="#b5532a" />
-              <rect x="135" y="-11" width="11" height="16" rx="2" fill="#c9a24b" />
+              <rect x="124" y="-11" width="11" height="16" rx="2" fill="#c8501f" />
+              <rect x="135" y="-11" width="11" height="16" rx="2" fill="#d4a017" />
               <text x="156" y="2">Sold</text>
-              <rect x="226" y="-11" width="22" height="16" rx="2" fill="#fffdf8" stroke="#8a6a22" strokeWidth="1.6" />
+              <rect x="226" y="-11" width="22" height="16" rx="2" fill="#fffdf8" stroke="#8a6508" strokeWidth="1.6" />
               <text x="256" y="2">Corner plot</text>
             </g>
 
             {/* North arrow / compass */}
             <g transform="translate(736 578)" aria-hidden="true">
-              <circle r="24" fill="#fffdf8" stroke="#8a6a22" strokeWidth="1.2" />
-              <path d="M0 -19 L6 4 L0 0 L-6 4 Z" fill="#b5532a" />
-              <path d="M0 19 L6 -4 L0 0 L-6 -4 Z" fill="#c9a24b" opacity="0.55" />
-              <text y="-27" fontSize="12" fontWeight="700" textAnchor="middle" fill="#231f1c">N</text>
+              <circle r="24" fill="#fffdf8" stroke="#8a6508" strokeWidth="1.2" />
+              <path d="M0 -19 L6 4 L0 0 L-6 4 Z" fill="#c8501f" />
+              <path d="M0 19 L6 -4 L0 0 L-6 -4 Z" fill="#d4a017" opacity="0.55" />
+              <text y="-27" fontSize="12" fontWeight="700" textAnchor="middle" fill="#1a1a1a">N</text>
             </g>
           </svg>
         </div>

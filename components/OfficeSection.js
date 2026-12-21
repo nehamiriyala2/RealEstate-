@@ -8,8 +8,8 @@ export default function OfficeSection({ className = "" }) {
       <div className="container-x grid items-start gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4 lg:pt-6">
           <Reveal>
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-orange-deep">
-              <span className="h-px w-10 bg-orange" /> Our office
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+              <span className="h-px w-10 bg-gold" /> Our office
             </p>
           </Reveal>
           <Heading text="Where families *meet our team*" className="mt-4 text-[clamp(2.2rem,4vw,3.6rem)]" />

@@ -56,13 +56,13 @@ export default function About() {
                 sold more than 500 plots, helping hundreds of families take a step towards owning their dream land.
               </p>
             </Reveal>
-            <Reveal><p className="display text-3xl text-orange-deep">{company.tagline}</p></Reveal>
+            <Reveal><p className="display text-3xl text-gold-gradient">{company.tagline}</p></Reveal>
           </div>
           <dl className="mt-14 grid grid-cols-3 border-t border-line">
             {[["500", "+", "Plots sold"], ["4", "", "Projects"], ["64", "", "Acres"]].map(([v, s, l], i) => (
               <div key={l} className={`flex flex-col py-8 ${i ? "border-l border-line pl-6" : ""}`}>
                 <dt className="order-2 text-sm text-stone">{l}</dt>
-                <dd className="display text-[clamp(2.5rem,6vw,5rem)] text-orange-deep"><Counter to={Number(v)} suffix={s} /></dd>
+                <dd className="display text-[clamp(2.5rem,6vw,5rem)] text-gold-gradient"><Counter to={Number(v)} suffix={s} /></dd>
               </div>
             ))}
           </dl>
@@ -92,7 +92,7 @@ export default function About() {
               We are committed to creating opportunities for every family to own land, secure their future and grow with
               confidence through transparent practices and responsible development.
             </p>
-            <p className="display text-4xl text-orange-deep md:text-5xl">Every common person deserves a piece of land.</p>
+            <p className="display text-4xl text-gold-gradient md:text-5xl">Every common person deserves a piece of land.</p>
           </Reveal>
         </div>
       </section>
@@ -104,7 +104,7 @@ export default function About() {
             <div className="lg:col-span-6">
               <Heading text="Our *vision*" className="text-[clamp(2.5rem,6vw,5rem)]" />
               <Reveal delay={0.1}>
-                <p className="display mt-8 max-w-xl text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-orange-deep">
+                <p className="display mt-8 max-w-xl text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-gold-gradient">
                   Making land ownership a reality for everyone.
                 </p>
                 <p className="mt-6 max-w-lg text-stone">
@@ -137,7 +137,7 @@ export default function About() {
               <Heading text="Our *mission*" className="text-[clamp(2.5rem,6vw,5rem)]" />
             </div>
             <Reveal className="space-y-5 text-lg leading-[1.7] text-stone lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:self-start">
-              <p className="display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-orange-deep">
+              <p className="display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.15] text-gold-gradient">
                 Quality open plot ventures at affordable prices.
               </p>
               <p>
@@ -164,7 +164,7 @@ export default function About() {
               [500, "Acres", "Our target land bank."],
             ].map(([n, l, d]) => (
               <Reveal key={l} className="bg-sand py-10 md:px-10 md:py-14 md:first:pl-0">
-                <p className="display text-[clamp(2.5rem,6vw,5rem)] font-light leading-none text-orange-deep">
+                <p className="display text-[clamp(2.5rem,6vw,5rem)] font-light leading-none text-gold-gradient">
                   <Counter to={n} suffix="+" />
                 </p>
                 <p className="mt-5 text-xl font-medium">{l}</p>

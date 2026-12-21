@@ -32,7 +32,7 @@ export default function Home() {
                 className={`flex flex-col border-line py-10 pr-6 md:py-14 ${i % 2 ? "border-l pl-6 md:pl-12" : ""} ${i > 1 ? "border-t" : ""}`}
               >
                 <dt className="order-2 mt-3 text-stone">{s.label}</dt>
-                <dd className="display text-[clamp(3rem,7vw,6.5rem)] font-light leading-none text-orange-deep">
+                <dd className="display text-[clamp(3rem,7vw,6.5rem)] font-light leading-none text-gold-gradient">
                   <CountUp to={s.value} suffix={s.suffix} />
                 </dd>
               </Reveal>
@@ -58,8 +58,8 @@ export default function Home() {
               />
             </SlideIn>
             <Reveal className="absolute -bottom-6 right-4 md:-right-6" delay={0.5} y={30}>
-              <div className="rounded-2xl border border-line bg-paper px-7 py-5 shadow-[0_30px_60px_-30px_rgba(59,44,34,0.45)]">
-                <p className="display text-5xl text-orange-deep">500+</p>
+              <div className="rounded-2xl border border-line bg-paper px-7 py-5 shadow-[0_30px_60px_-30px_rgba(11,61,46,0.45)]">
+                <p className="display text-5xl text-gold-gradient">500+</p>
                 <p className="text-sm text-stone">plots sold</p>
               </div>
             </Reveal>
@@ -108,41 +108,41 @@ export default function Home() {
       <QuoteSection />
 
       {/* Vision and 2030 goals */}
-      <section className="section-pad bg-sand">
+      <section className="dark-band section-pad bg-ink text-ivory">
         <div className="container-x">
           <Reveal>
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-orange-deep">
-              <span className="h-px w-10 bg-orange" /> Our vision
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">
+              <span className="h-px w-10 bg-gold" /> Our vision
             </p>
           </Reveal>
           <Heading text="Making Land Ownership *a Reality for Everyone.*" className="h-section mt-4 max-w-5xl" />
-          <p className="mt-10 text-lg text-stone">Where we want to be by December 2030</p>
-          <div className="mt-6 grid gap-px bg-walnut/15 md:grid-cols-2">
+          <p className="mt-10 text-lg text-ivory/85">Where we want to be by December 2030</p>
+          <div className="mt-6 grid gap-px bg-gold/30 md:grid-cols-2">
             {[
               [2000, "Associates", "A strong marketing network across emerging destinations."],
               [500, "Acres", "Our target land bank."],
             ].map(([n, l, d]) => (
-              <Reveal key={l} className="bg-sand py-10 md:px-10 md:py-14 md:first:pl-0">
-                <p className="display text-[clamp(3rem,7vw,6.5rem)] font-light leading-none text-orange-deep">
+              <Reveal key={l} className="bg-ink py-10 md:px-10 md:py-14 md:first:pl-0">
+                <p className="display text-[clamp(3rem,7vw,6.5rem)] font-light leading-none text-gold-gradient">
                   <CountUp to={n} suffix="+" />
                 </p>
                 <p className="mt-5 text-xl font-medium">{l}</p>
-                <p className="text-stone">{d}</p>
+                <p className="text-ivory/85">{d}</p>
               </Reveal>
             ))}
           </div>
           <Reveal className="mt-12">
-            <p className="display text-[clamp(1.8rem,3.4vw,3rem)] text-charcoal">Building a Stronger Future Together.</p>
+            <p className="display text-[clamp(1.8rem,3.4vw,3rem)] text-ivory">Building a Stronger Future Together.</p>
           </Reveal>
         </div>
       </section>
 
       {/* Closing invitation */}
-      <section className="section-pad bg-orange text-white">
+      <section className="gold-band section-pad bg-[linear-gradient(135deg,#f6d365_0%,#e0a826_50%,#d4a017_100%)] text-ink">
         <div className="container-x grid items-end gap-10 lg:grid-cols-12">
           <Heading text="Come and walk the land *before you decide.*" className="h-section lg:col-span-8" />
           <Reveal delay={0.2} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <Button href="/projects" variant="ghost">Explore Projects</Button>
+            <Button href="/projects" variant="dark">Explore Projects</Button>
           </Reveal>
         </div>
       </section>

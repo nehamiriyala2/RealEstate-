@@ -8,7 +8,7 @@ export default function Footer() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`;
   const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
   return (
-    <footer id="contact" className="relative overflow-hidden border-t-2 border-gold bg-ink text-ivory">
+    <footer id="contact" className="relative overflow-hidden border-t-2 border-gold dark-band bg-ink text-ivory">
       <Reveal y={20} className="container-x pb-10 pt-12 md:pt-14">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
@@ -19,7 +19,7 @@ export default function Footer() {
               <span className="display text-3xl">{company.short}</span>
             </Link>
             <p className="display mt-6 max-w-md text-[clamp(2rem,3.2vw,2.9rem)] font-medium leading-[1.12] text-ivory">
-              Every common person deserves a <em className="font-semibold text-[#D4AF37]">piece of land.</em>
+              Every common person deserves a <em className="font-semibold text-gold-light">piece of land.</em>
             </p>
           </div>
 

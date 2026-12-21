@@ -23,8 +23,8 @@ export default function FeaturedHeavenHills() {
       <div className="container-x grid items-center gap-14 lg:grid-cols-12">
         <div className="order-2 lg:order-1 lg:col-span-5">
           <Reveal>
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-orange-deep">
-              <span className="h-px w-10 bg-orange" /> Featured project
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+              <span className="h-px w-10 bg-gold" /> Featured project
             </p>
           </Reveal>
           <Heading as="h2" text="Heaven *Hills*" className="mt-4 text-[clamp(3.2rem,8vw,7rem)]" />
@@ -34,7 +34,7 @@ export default function FeaturedHeavenHills() {
             <span className="text-stone">{p.scope}</span>
           </Reveal>
           <Reveal delay={0.2} className="mt-6 border-t border-line pt-6">
-            <p className="display text-6xl text-orange-deep md:text-7xl">
+            <p className="display text-6xl text-gold-gradient md:text-7xl">
               {p.acres} <span className="text-3xl text-charcoal md:text-4xl">acres</span>
               <span className="mx-3 text-gold">·</span>
               {p.plots} <span className="text-3xl text-charcoal md:text-4xl">plots</span>

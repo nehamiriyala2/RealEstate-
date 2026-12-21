@@ -46,7 +46,7 @@ export default function GalleryGrid() {
       </div>
 
       {/* key resets the carousel when the filter changes */}
-      <ImageCarousel key={cat} images={items} onOpen={openAt} className="mx-auto max-w-[1920px] pr-3 md:pr-6 [&>div:last-child]:mx-auto [&>div:last-child]:max-w-[1280px] [&>div:last-child]:px-5 md:[&>div:last-child]:px-10" />
+      <ImageCarousel key={cat} images={items} onOpen={openAt} />
 
       <div className="container-x mt-[clamp(4rem,8vw,8rem)]">
         <motion.ul layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
@@ -64,7 +64,7 @@ export default function GalleryGrid() {
                 <button
                   onClick={() => openAt(i)}
                   aria-label={`Open photo ${i + 1} of ${items.length}: ${g.alt}`}
-                  className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl bg-sand shadow-[0_14px_34px_-20px_rgba(31,26,23,0.5)] ring-1 ring-gold/25 transition-shadow duration-500 hover:shadow-[0_26px_50px_-24px_rgba(31,26,23,0.65)] focus-visible:ring-2 focus-visible:ring-gold"
+                  className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl bg-sand shadow-[0_14px_34px_-20px_rgba(11,61,46,0.5)] ring-1 ring-gold/25 transition-shadow duration-500 hover:shadow-[0_26px_50px_-24px_rgba(11,61,46,0.65)] focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <SafeImage
                     src={g.src}

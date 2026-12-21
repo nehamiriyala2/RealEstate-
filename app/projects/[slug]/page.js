@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }) {
           {facts.map(([k, v]) => (
             <div key={k} className="border-t border-line py-4 last:border-b">
               <dt className="text-sm text-stone">{k}</dt>
-              <dd className={`mt-0.5 ${k === "Area" ? "display text-5xl text-orange-deep" : "text-lg"}`}>{v}</dd>
+              <dd className={`mt-0.5 ${k === "Area" ? "display text-5xl text-gold-gradient" : "text-lg"}`}>{v}</dd>
             </div>
           ))}
         </dl>
@@ -125,11 +125,11 @@ export default async function ProjectPage({ params }) {
       </section>
 
       {/* Enquiry */}
-      <section className="bg-orange py-16 text-white md:py-20">
+      <section className="dark-band bg-ink py-16 text-white md:py-20">
         <div className="container-x grid items-end gap-10 lg:grid-cols-12">
           <Heading text={`Interested in *${p.name}?*`} className="text-[clamp(2.5rem,6vw,5rem)] lg:col-span-8" />
           <Reveal className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <Button href="/projects" variant="dark">See every project</Button>
+            <Button href="/projects" variant="primary">See every project</Button>
           </Reveal>
         </div>
       </section>

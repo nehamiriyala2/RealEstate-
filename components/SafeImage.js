@@ -15,7 +15,7 @@ export const BLUR =
 export default function SafeImage({ alt, className = "", quality = 90, ...props }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
-    return <div role="img" aria-label={alt} className="absolute inset-0 bg-[#d9d2c8]" />;
+    return <div role="img" aria-label={alt} className="absolute inset-0 bg-[#f3e6c4]" />;
   }
   return (
     <Image

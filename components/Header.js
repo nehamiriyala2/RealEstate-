@@ -27,8 +27,8 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-gold/30 bg-ivory text-charcoal transition-[padding,box-shadow] duration-500 ${
-        compact ? "py-2.5 shadow-[0_10px_30px_-18px_rgba(31,26,23,0.35)]" : "py-4"
+      className={`sticky top-0 z-50 border-b bg-ivory text-charcoal transition-[padding,box-shadow] duration-500 ${
+        compact ? "border-gold py-2.5 shadow-[0_10px_30px_-18px_rgba(11,61,46,0.35)]" : "border-line py-4"
       }`}
     >
       <div className="container-x flex items-center justify-between gap-6">
