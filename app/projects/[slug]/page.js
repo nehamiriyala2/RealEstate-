@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ParallaxImage, Reveal, Heading, StatusMark, Button, Arrow } from "@/components/ui";
-import { SectionHead, StatusBadge, FactsGrid, AmenitiesGrid, HighlightsGrid, BrochureCards, PhotoGrid } from "@/components/ProjectSections";
+import { SectionHead, StatusBadge, FactsGrid, AmenitiesGrid, HighlightsGrid, PhotoGrid } from "@/components/ProjectSections";
 import { projects, company } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -242,15 +242,16 @@ export default async function ProjectPage({ params }) {
       )}
 
       {p.brochure && (
-        <section className="bg-sand py-16 md:py-24">
-          <div className="container-x">
+        <section className="bg-sand py-14 md:py-20">
+          <div className="container-x flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHead
               label="Brochure"
               title="Project *brochure*"
               text="Download the brochure for full details, pricing and the location map."
-              className="mb-10"
             />
-            <BrochureCards pdf={p.brochure} previews={p.brochurePreviews} name={p.name} />
+            <Button href={p.brochure} variant="primary" download={p.brochure.split("/").pop()}>
+              Download brochure
+            </Button>
           </div>
         </section>
       )}
