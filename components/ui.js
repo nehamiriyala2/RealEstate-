@@ -121,7 +121,7 @@ export function ParallaxImage({
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       transition={{ duration: 1.3, ease: EASE }}
     >
-      <motion.div className="absolute inset-0" style={{ y: reduce ? 0 : y, scale: reduce ? 1 : 1 + strength / 40 }}>
+      <motion.div className="absolute inset-0 will-change-transform" style={{ y: reduce ? 0 : y, scale: reduce ? 1 : 1 + strength / 40 }}>
         <SafeImage
           src={src}
           alt={alt}
