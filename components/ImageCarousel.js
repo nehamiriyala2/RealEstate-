@@ -45,7 +45,7 @@ export default function ImageCarousel({ images, onOpen, className = "" }) {
                 type="button"
                 onClick={() => api?.clickAllowed() !== false && onOpen?.(i)}
                 aria-label={`Open photo ${i + 1} of ${images.length} full screen: ${g.alt}`}
-                className="relative block aspect-video w-full cursor-zoom-in overflow-hidden bg-sand"
+                className="relative block aspect-video w-full cursor-zoom-in overflow-hidden rounded-xl bg-sand shadow-[0_18px_40px_-24px_rgba(31,26,23,0.5)]"
               >
                 <SafeImage
                   src={g.src}
@@ -71,7 +71,7 @@ export default function ImageCarousel({ images, onOpen, className = "" }) {
               aria-selected={i === index}
               aria-label={`Go to photo ${i + 1}`}
               onClick={() => api?.scrollTo(i)}
-              className={`h-2 rounded-full transition-all duration-500 ${i === index ? "w-8 bg-orange" : "w-2 bg-charcoal/25 hover:bg-charcoal/50"}`}
+              className={`h-2 rounded-full transition-all duration-500 ${i === index ? "w-8 bg-gold" : "w-2 bg-charcoal/25 hover:bg-charcoal/50"}`}
             />
           ))}
         </div>
@@ -81,7 +81,7 @@ export default function ImageCarousel({ images, onOpen, className = "" }) {
               key={label}
               onClick={fn}
               aria-label={label}
-              className="grid h-12 w-12 place-items-center rounded-full border border-charcoal/30 text-charcoal transition-colors hover:border-orange hover:bg-orange hover:text-white"
+              className="grid h-12 w-12 place-items-center rounded-full border border-charcoal/30 text-charcoal transition-colors hover:border-gold hover:bg-gold hover:text-ink"
             >
               <Chevron flip={flip} />
             </button>

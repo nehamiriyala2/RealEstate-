@@ -35,10 +35,10 @@ export default function GalleryGrid() {
                 key={c}
                 aria-pressed={cat === c}
                 onClick={() => setCat(c)}
-                className={`relative pb-1.5 text-lg transition-colors ${cat === c ? "text-orange-deep" : "text-stone hover:text-orange-deep"}`}
+                className={`relative pb-1.5 text-lg transition-colors ${cat === c ? "text-gold-deep font-semibold" : "text-stone hover:text-gold-deep"}`}
               >
                 {c} <sup className="text-xs">{countOf(c)}</sup>
-                {cat === c && <motion.span layoutId="gallery-pill" className="absolute inset-x-0 bottom-0 h-px bg-orange-deep" />}
+                {cat === c && <motion.span layoutId="gallery-pill" className="absolute inset-x-0 bottom-0 h-0.5 bg-gold" />}
               </button>
             ))}
           </div>
@@ -49,7 +49,7 @@ export default function GalleryGrid() {
       <ImageCarousel key={cat} images={items} onOpen={openAt} className="mx-auto max-w-[1920px] pr-3 md:pr-6 [&>div:last-child]:mx-auto [&>div:last-child]:max-w-[1280px] [&>div:last-child]:px-5 md:[&>div:last-child]:px-10" />
 
       <div className="container-x mt-[clamp(4rem,8vw,8rem)]">
-        <motion.ul layout className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.ul layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
           <AnimatePresence mode="popLayout">
             {items.map((g, i) => (
               <motion.li
@@ -64,14 +64,18 @@ export default function GalleryGrid() {
                 <button
                   onClick={() => openAt(i)}
                   aria-label={`Open photo ${i + 1} of ${items.length}: ${g.alt}`}
-                  className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-sand"
+                  className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl bg-sand shadow-[0_14px_34px_-20px_rgba(31,26,23,0.5)] ring-1 ring-gold/25 transition-shadow duration-500 hover:shadow-[0_26px_50px_-24px_rgba(31,26,23,0.65)] focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <SafeImage
                     src={g.src}
                     alt={g.alt}
                     fill
                     sizes="(min-width:1280px) 410px, (min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.06]"
+                    className="object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
                   />
                   <span
                     aria-hidden="true"

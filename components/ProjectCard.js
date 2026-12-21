@@ -18,7 +18,7 @@ export default function ProjectCard({ project: p, index = 0, sizes }) {
   return (
     <Reveal y={40} delay={(index % 2) * 0.1} className="h-full">
       <Link href={`/projects/${p.slug}`} className="group block h-full" draggable={false}>
-        <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-sand">
+        <div className="lift relative aspect-[3/2] overflow-hidden rounded-2xl border border-gold/25 bg-sand">
           <SafeImage
             src={img.src}
             alt={img.alt}

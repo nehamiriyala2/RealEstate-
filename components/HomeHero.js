@@ -20,7 +20,7 @@ export default function HomeHero() {
   const p = (v) => (reduce ? 0 : v);
 
   return (
-    <section ref={ref} className="relative isolate flex h-[calc(100svh-5.2rem)] min-h-[560px] items-center justify-center overflow-hidden bg-ink text-ivory">
+    <section ref={ref} className="relative isolate flex min-h-[max(560px,calc(100svh-5.2rem))] items-center justify-center overflow-hidden bg-ink text-ivory">
       <motion.div className="absolute inset-[-2%]" style={{ y: p(bgY) }}>
         <div className="kenburns absolute inset-0">
           <SafeImage
@@ -34,44 +34,53 @@ export default function HomeHero() {
           />
         </div>
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/35 to-ink/25" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(180deg, rgba(10,25,18,0.78) 0%, rgba(10,25,18,0.55) 45%, rgba(10,25,18,0.85) 100%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ background: "radial-gradient(ellipse 60% 55% at 50% 50%, rgba(5,14,9,0.55) 0%, rgba(5,14,9,0.15) 60%, rgba(5,14,9,0.5) 100%)" }}
+      />
 
       {/* Floating cards, sliding in from the screen edges */}
       <motion.div
         aria-hidden="true"
-        className="absolute bottom-[14%] left-6 hidden w-[14vw] max-w-[250px] xl:block"
+        className="absolute bottom-[10%] left-6 hidden w-[11vw] max-w-[230px] xl:block"
         style={{ y: p(leftY) }}
       >
         <motion.div
           initial={{ x: "-140%", opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 1.5, delay: 0.9, ease: EASE }}
-          className="relative aspect-[3/4] overflow-hidden rounded-2xl border-[6px] border-paper/90 shadow-2xl"
+          className="relative aspect-[3/4] overflow-hidden rounded-xl border-2 border-gold/80 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.75)]"
         >
           <SafeImage src={images.heroCard1} alt="" fill sizes="250px" quality={90} className="object-cover" />
         </motion.div>
       </motion.div>
       <motion.div
         aria-hidden="true"
-        className="absolute right-6 top-[12%] hidden w-[17vw] max-w-[300px] xl:block"
+        className="absolute right-6 top-[8%] hidden w-[12vw] max-w-[280px] xl:block"
         style={{ y: p(rightY) }}
       >
         <motion.div
           initial={{ x: "140%", opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 1.5, delay: 1.1, ease: EASE }}
-          className="relative aspect-[4/3] overflow-hidden rounded-2xl border-[6px] border-paper/90 shadow-2xl"
+          className="relative aspect-[4/3] overflow-hidden rounded-xl border-2 border-gold/80 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.75)]"
         >
           <SafeImage src={images.heroCard2} alt="" fill sizes="300px" quality={90} className="object-cover" />
         </motion.div>
       </motion.div>
 
-      <motion.div className="container-x relative text-center" style={{ y: p(textY) }}>
+      <motion.div className="container-x relative py-16 text-center" style={{ y: p(textY) }}>
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE }}
-          className="mb-6 flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.26em] text-gold"
+          className="mb-6 flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.26em] text-[#F0D07A]"
         >
           <span className="h-px w-10 bg-gold" /> SH INFRA PROJECTS · HYDERABAD <span className="h-px w-10 bg-gold" />
         </motion.p>
@@ -80,14 +89,14 @@ export default function HomeHero() {
           immediate
           delay={0.2}
           text="Every common person deserves *a piece of land.*"
-          className="h-hero mx-auto max-w-[14ch] sm:max-w-4xl [&_.italic]:text-gold"
+          className="h-hero mx-auto max-w-[14ch] font-semibold text-white [filter:drop-shadow(0_2px_20px_rgba(0,0,0,0.45))] sm:max-w-4xl [&_.italic]:bg-[linear-gradient(90deg,#F7DC8A,#E3B948,#F7DC8A)] [&_.italic]:bg-clip-text [&_.italic]:pr-[0.08em] [&_.italic]:font-semibold [&_.italic]:text-transparent"
         />
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1, ease: EASE }}
         >
-          <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ivory/85">
+          <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)]">
             Making land ownership a reality for everyone. Affordable open plots in emerging growth corridors, with clear boundaries and budget-friendly prices.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
@@ -96,13 +105,6 @@ export default function HomeHero() {
           </div>
         </motion.div>
       </motion.div>
-
-      <div className="absolute inset-x-0 bottom-5 flex flex-col items-center gap-2 text-[0.7rem] uppercase tracking-[0.3em] text-ivory/80" aria-hidden="true">
-        Scroll
-        <span className="relative block h-10 w-px overflow-hidden bg-ivory/30">
-          <span className="scroll-cue absolute inset-0 bg-gold" />
-        </span>
-      </div>
     </section>
   );
 }

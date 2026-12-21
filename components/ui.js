@@ -141,10 +141,10 @@ export function CountUp({ to, suffix = "", duration = 2.4 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduce = useReducedMotion();
-  const [val, setVal] = useState(to);
+  const [counted, setVal] = useState(0);
+  const val = reduce ? to : counted;
   useEffect(() => {
     if (!inView || reduce) return;
-    setVal(0);
     const c = animate(0, to, {
       duration,
       ease: EASE,
@@ -165,7 +165,7 @@ export const Counter = CountUp;
 /** Words light up as you scroll through the paragraph. */
 export function ScrollWords({ text, className = "" }) {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 50%"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 75%"] });
   const words = text.split(" ");
   return (
     <p ref={ref} className={className}>
@@ -179,7 +179,7 @@ export function ScrollWords({ text, className = "" }) {
 }
 function Word({ children, progress, range }) {
   const reduce = useReducedMotion();
-  const t = useTransform(progress, range, [0.2, 1]);
+  const t = useTransform(progress, range, [0.45, 1]);
   return (
     <motion.span style={{ opacity: reduce ? 1 : t }} className="mr-[0.25em] inline-block">
       {children}
