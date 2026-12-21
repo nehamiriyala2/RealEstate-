@@ -354,3 +354,32 @@ main section + section {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Project detail pages: natural, muted-gold palette (scoped; the rest of the site keeps its brighter gold). */
+.project-natural {
+  --color-gold: #b8975a;
+  --color-gold-light: #d9c496;
+  --color-gold-deep: #7a6034; /* muted gold for text on light backgrounds (AA) */
+  --color-sand: #f6f2e9;
+  --color-line: #e6dfd0;
+  --gold-gradient: linear-gradient(135deg, #c8ab74 0%, #b8975a 100%);
+}
+.project-natural section + section {
+  border-top-color: rgba(184, 151, 90, 0.25);
+}
+.project-natural .btn-primary {
+  box-shadow: 0 8px 20px -14px rgba(11, 61, 46, 0.4);
+}
+.project-natural .btn-primary:hover {
+  box-shadow: 0 12px 26px -14px rgba(11, 61, 46, 0.45);
+}
+.project-natural .btn-ghost:hover {
+  box-shadow: none;
+}
+.project-natural .display .italic {
+  background-image: linear-gradient(100deg, #7a6034 0%, #8f7340 50%, #7a6034 100%);
+}
+.project-natural .dark-band .display .italic,
+.project-natural .dark-band .text-gold-gradient {
+  background-image: linear-gradient(100deg, #e6d3a8 0%, #c8ab74 50%, #e6d3a8 100%);
+}

@@ -32,7 +32,7 @@ export default async function ProjectPage({ params }) {
 
   if (!p.premium) {
     return (
-      <>
+      <div className="project-natural">
         <section className="container-x pt-10 md:pt-14">
           <Link href="/projects" className="link-underline inline-flex items-center gap-2 pb-0.5 text-sm text-stone hover:text-orange-deep">
             <Arrow className="h-4 w-4 rotate-180" /> All projects
@@ -172,12 +172,12 @@ export default async function ProjectPage({ params }) {
             </span>
           </div>
         </Link>
-      </>
+      </div>
     );
   }
 
   return (
-    <>
+    <div className="project-natural">
       {/* Header + hero */}
       <section className="container-x pt-10 md:pt-14">
         <Link href="/projects" className="link-underline inline-flex items-center gap-2 pb-0.5 text-sm text-stone hover:text-orange-deep">
@@ -195,7 +195,7 @@ export default async function ProjectPage({ params }) {
             alt={p.imageAlt}
             priority
             sizes="(min-width:1280px) 1180px, 100vw"
-            className="aspect-[16/9] w-full rounded-[14px] md:aspect-[2/1] [&_img]:[filter:saturate(1.15)_contrast(1.05)_brightness(1.05)]"
+            className="aspect-[16/9] w-full rounded-[14px] md:aspect-[2/1]"
             strength={3}
           />
         </div>
@@ -293,6 +293,6 @@ export default async function ProjectPage({ params }) {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -9,7 +9,7 @@ const slots = {
   "heaven-hills": { src: images.heavenHills, alt: "Apartment buildings with landscaped gardens at golden hour" },
   "hill-view-township": { src: images.hillView, alt: "Planned layout seen from above" },
   "golden-farms": { src: images.goldenFarms, alt: "Palm-lined road beside green plots at sunset" },
-  "golden-farms-phase-1": { src: "/golden-phase-1/resort.webp", alt: "Resort-style lawn and pool at Golden Farms Phase 1", pos: "object-[center_52%]" },
+  "golden-farms-phase-1": { src: "/golden-phase-1/resort-home.webp", alt: "Resort-style lawn and pool at Golden Farms Phase 1", pos: "object-[center_52%]" },
 };
 
 /** The one project card, used on Home and Projects. 3:2 image, status top-left, arrow bottom-right. */
