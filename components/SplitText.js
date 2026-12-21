@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView } from "motion/react";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -38,12 +39,13 @@ export default function SplitText({
     cap = words[0].w[0];
     words[0] = { ...words[0], w: words[0].w.slice(1) };
   }
-  const trigger = immediate
-    ? { animate: { y: 0 } }
-    : { whileInView: { y: 0 }, viewport: { once: true, margin: "0px 0px -8% 0px" } };
+  // Watch the whole heading (not each clipped word) so the reveal always fires, whatever the word boxes look like.
+  const ref = useRef(null);
+  const seen = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
+  const trigger = { animate: { y: immediate || seen ? 0 : "112%" } };
 
   return (
-    <Tag className={`display ${className}`} aria-label={plain}>
+    <Tag ref={ref} className={`display ${className}`} aria-label={plain}>
       {cap && (
         <motion.span
           aria-hidden="true"

@@ -15,8 +15,7 @@ export default function FeaturedHeavenHills() {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
-  const frameY = useTransform(scrollYProgress, [0, 1], ["4%", "-6%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-3%", "3%"]);
 
   return (
     <section ref={ref} aria-labelledby="heaven-hills" className="relative overflow-hidden bg-paper pb-[clamp(5rem,10vw,10rem)] pt-[clamp(2.5rem,5vw,5rem)]">
@@ -47,19 +46,14 @@ export default function FeaturedHeavenHills() {
 
         <div className="relative order-1 lg:order-2 lg:col-span-7">
           <motion.div
-            className="relative md:w-[94%] md:ml-auto"
+            className="relative rounded-[1.6rem] border border-gold/70 bg-paper p-2.5 shadow-[0_30px_60px_-34px_rgba(11,61,46,0.45)] md:ml-auto md:w-[94%] md:p-3.5"
             initial={{ x: 120, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: 1.4, ease: EASE }}
           >
-            <motion.div
-              aria-hidden="true"
-              className="absolute -left-4 -top-4 hidden h-full w-full rounded-2xl border border-gold/70 md:block"
-              style={{ y: reduce ? 0 : frameY }}
-            />
-            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl lg:aspect-auto lg:min-h-[70vh] bg-sand">
-              <motion.div className="absolute inset-[-6%]" style={{ y: reduce ? 0 : y }}>
+            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-sand lg:aspect-auto lg:min-h-[70vh]">
+              <motion.div className="absolute inset-[-4%]" style={{ y: reduce ? 0 : y }}>
                 <SafeImage
                   src={images.heavenHills}
                   alt="Apartment buildings with landscaped gardens at golden hour (illustrative photograph)"
@@ -71,7 +65,6 @@ export default function FeaturedHeavenHills() {
               </motion.div>
             </div>
           </motion.div>
-          <p className="mt-5 text-xs text-stone md:pl-[6%]">Illustrative photograph, not an SH Infra project site.</p>
         </div>
       </div>
     </section>

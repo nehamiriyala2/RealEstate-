@@ -92,8 +92,8 @@ export default function PlotMap() {
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: root.current,
-        start: "top top",
-        end: "+=150%",
+        start: "top 68px", // pin just below the sticky header (68px when scrolled)
+        end: "+=75%",
         pin: true,
         scrub: true,
         onUpdate: (self) => {
@@ -118,7 +118,7 @@ export default function PlotMap() {
   const midY = (y0 + y1) / 2;
 
   return (
-    <section ref={root} className="relative h-screen bg-sand text-charcoal" aria-label="Our plots, from survey to sold">
+    <section ref={root} className="relative h-[calc(100svh-68px)] bg-sand text-charcoal" aria-label="Our plots, from survey to sold">
       <div className="flex h-full items-center overflow-hidden">
         <div
           aria-hidden
@@ -131,7 +131,7 @@ export default function PlotMap() {
         />
         <div className="container-x relative grid items-center gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <h2 className="display text-[clamp(2rem,5vw,4.6rem)]">
+            <h2 className="display text-[clamp(1.9rem,min(5vw,7.5svh),4.6rem)]">
               Raw acres become numbered plots with a name on each one.
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-stone md:mt-5">
@@ -139,7 +139,7 @@ export default function PlotMap() {
               keep joining.
             </p>
             <div className="mt-4 flex items-end gap-4 md:mt-10">
-              <span className="display text-[clamp(3rem,7vw,6.5rem)] tabular-nums leading-none text-orange-deep">
+              <span className="display text-[clamp(2.6rem,min(7vw,11svh),6.5rem)] tabular-nums leading-none text-orange-deep">
                 <span ref={counter}>0</span>
                 <span ref={plusRef} style={{ opacity: 0 }}>+</span>
               </span>
@@ -149,7 +149,7 @@ export default function PlotMap() {
 
           <svg
             viewBox="0 0 800 616"
-            className="max-h-[50svh] w-full rounded-xl border border-gold/40 bg-paper shadow-[0_30px_60px_-34px_rgba(11,61,46,0.5)] lg:max-h-[78svh]"
+            className="max-h-[46svh] w-full rounded-xl border border-gold/40 bg-paper shadow-[0_30px_60px_-34px_rgba(11,61,46,0.5)] lg:max-h-[calc(100svh-68px-3rem)]"
             role="img"
             aria-label="Site plan of a plotted layout with internal roads, numbered plots, a north arrow and a legend. Plots turn from available to sold as you scroll."
           >

@@ -85,7 +85,6 @@ export default function Footer() {
                   <span className="text-sm font-medium text-white">Open in Google Maps &rarr;</span>
                 </span>
               </a>
-              <p className="mt-3 text-sm leading-snug text-ivory/90">{fullAddress}</p>
             </div>
           </div>
         </div>
