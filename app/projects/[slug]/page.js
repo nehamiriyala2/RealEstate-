@@ -107,24 +107,15 @@ export default async function ProjectPage({ params }) {
         )}
 
         {p.brochure && (
-          <section className="container-x pb-4 pt-2 md:pb-8">
-            <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-gold/50 bg-sand p-6 md:flex-row md:items-center md:p-8">
+          <section className="container-x py-12 md:py-16">
+            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <h2 className="display text-3xl md:text-4xl">Project <span className="italic">brochure</span></h2>
-                <p className="mt-1 text-stone">Download the brochure for full details, pricing and the location map.</p>
+                <Heading text="Project *brochure*" className="text-[clamp(2.5rem,6vw,5rem)]" />
+                <p className="mt-3 max-w-xl text-stone">Download the brochure for full details, pricing and the location map.</p>
               </div>
-              <div className="flex flex-wrap gap-3">
-                {p.brochure.map((src, k) => (
-                  <Button
-                    key={src}
-                    href={src}
-                    variant={k === 0 ? "primary" : "outline"}
-                    download={`Golden-Farms-Phase-1-Brochure-${k + 1}.webp`}
-                  >
-                    {k === 0 ? "Download brochure" : "Download amenities & map"}
-                  </Button>
-                ))}
-              </div>
+              <Button href={p.brochure} variant="primary" download={p.brochure.split("/").pop()}>
+                Download brochure
+              </Button>
             </div>
           </section>
         )}
