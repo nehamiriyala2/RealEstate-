@@ -232,17 +232,26 @@ export default async function ProjectPage({ params }) {
         </section>
       )}
 
-      {p.brochure && (
+      {(p.brochure || p.layout) && (
         <section className="bg-sand py-14 md:py-20">
           <div className="container-x flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHead
-              label="Brochure"
-              title="Project *brochure*"
-              text="Download the brochure for full details, pricing and the location map."
+              label={p.brochure ? "Downloads" : "Layout"}
+              title={p.brochure && p.layout ? "Brochure & *layout*" : p.brochure ? "Project *brochure*" : "Project *layout*"}
+              text={p.layout ? "Download the approved layout plan with plot numbers, sizes and roads." : "Download the brochure for full details, pricing and the location map."}
             />
-            <Button href={p.brochure} variant="primary" download={p.brochure.split("/").pop()}>
-              Download brochure
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              {p.brochure && (
+                <Button href={p.brochure} variant="primary" download={p.brochure.split("/").pop()}>
+                  Download brochure
+                </Button>
+              )}
+              {p.layout && (
+                <Button href={p.layout} variant={p.brochure ? "outline" : "primary"} download={p.layout.split("/").pop()}>
+                  Download layout
+                </Button>
+              )}
+            </div>
           </div>
         </section>
       )}
