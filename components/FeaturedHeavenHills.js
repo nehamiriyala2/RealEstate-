@@ -56,7 +56,7 @@ export default function FeaturedHeavenHills() {
               <motion.div className="absolute inset-[-4%]" style={{ y: reduce ? 0 : y }}>
                 <SafeImage
                   src={images.heavenHills}
-                  alt="Apartment buildings with landscaped gardens at golden hour (illustrative photograph)"
+                  alt="Open plots beside a landscaped avenue with flowering trees at sunset (illustrative photograph)"
                   fill
                   quality={90}
                   sizes="(min-width:1280px) 740px, (min-width:1024px) 58vw, 100vw"

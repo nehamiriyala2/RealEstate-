@@ -160,7 +160,7 @@ export default function About() {
           <Heading text="Where we want to be by *December 2030*" className="max-w-4xl text-[clamp(2.5rem,6vw,5rem)]" />
           <div className="mt-10 grid gap-px bg-walnut/15 md:grid-cols-2">
             {[
-              [2000, "Associates", "A strong marketing network across emerging destinations."],
+              [500, "Associates", "A strong marketing network across emerging destinations."],
               [500, "Acres", "Our target land bank."],
             ].map(([n, l, d]) => (
               <Reveal key={l} className="bg-sand py-10 md:px-10 md:py-14 md:first:pl-0">

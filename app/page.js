@@ -46,25 +46,25 @@ export default function Home() {
       {/* About: portrait photograph sliding in from the left, with a floating stat card */}
       <section className="section-pad bg-ivory">
         <div className="container-x grid items-center gap-16 lg:grid-cols-12 lg:gap-24">
-          <div className="relative lg:col-span-6">
-            <SlideIn from="left" className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-sand lg:min-h-[70vh]">
+          <div className="relative order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
+            <SlideIn from="right" className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-sand lg:min-h-[70vh]">
               <SafeImage
                 src={images.aboutFamily}
-                alt="Aerial view of homes and gardens along a tree-lined road (illustrative photograph)"
+                alt="Wide layout road with kerbs, young plantation and street lights between open plots"
                 fill
                 quality={90}
                 sizes="(min-width:1280px) 600px, (min-width:1024px) 46vw, 100vw"
                 className="object-cover"
               />
             </SlideIn>
-            <Reveal className="absolute -bottom-6 right-4 md:-right-6" delay={0.5} y={30}>
+            <Reveal className="absolute -bottom-6 left-4 md:-left-6" delay={0.5} y={30}>
               <div className="rounded-2xl border border-line bg-paper px-7 py-5 shadow-[0_30px_60px_-30px_rgba(11,61,46,0.45)]">
                 <p className="display text-5xl text-gold-gradient">500+</p>
                 <p className="text-sm text-stone">plots sold</p>
               </div>
             </Reveal>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8">
+          <div className="order-2 lg:order-1 lg:col-span-5 lg:col-start-1">
             <Heading text="Land should be *within reach* of ordinary families." className="h-section" />
             <Reveal delay={0.15} className="mt-8 max-w-md space-y-5 text-lg text-stone">
               <p>{company.name} was founded on a simple belief: owning land should not be a dream limited to the wealthy.</p>
@@ -119,7 +119,7 @@ export default function Home() {
           <p className="mt-10 text-lg text-ivory/85">Where we want to be by December 2030</p>
           <div className="mt-6 grid gap-px bg-gold/30 md:grid-cols-2">
             {[
-              [2000, "Associates", "A strong marketing network across emerging destinations."],
+              [500, "Associates", "A strong marketing network across emerging destinations."],
               [500, "Acres", "Our target land bank."],
             ].map(([n, l, d]) => (
               <Reveal key={l} className="bg-ink py-10 md:px-10 md:py-14 md:first:pl-0">

@@ -6,10 +6,10 @@ import { Reveal, StatusMark, Arrow } from "@/components/ui";
 import { images } from "@/lib/images";
 
 const slots = {
-  "heaven-hills": { src: images.heavenHills, alt: "Apartment buildings with landscaped gardens at golden hour" },
-  "hill-view-township": { src: images.hillView, alt: "Planned layout seen from above" },
+  "heaven-hills": { src: images.heavenHills, alt: "Open plots beside a landscaped avenue with flowering trees at sunset" },
+  "hill-view-township": { src: images.hillView, alt: "Open plots with a landscaped walkway, pergola and avenue at sunset" },
   "golden-farms": { src: images.goldenFarms, alt: "Palm-lined road beside green plots at sunset" },
-  "golden-farms-phase-1": { src: "/golden-phase-1/resort-home.webp", alt: "Resort-style lawn and pool at Golden Farms Phase 1", pos: "object-[center_52%]" },
+  "golden-farms-phase-1": { src: images.goldenFarmsPhase1, alt: "Open plots beside a wide road with kerbs and green plantation at sunrise" },
 };
 
 /** The one project card, used on Home and Projects. 3:2 image, status top-left, arrow bottom-right. */

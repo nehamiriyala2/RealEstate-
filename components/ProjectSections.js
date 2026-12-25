@@ -39,12 +39,12 @@ const iconFor = (text) => {
   const t = text.toLowerCase();
   if (t.includes("fort")) return "fort";
   if (t.includes("railway")) return "train";
-  if (t.includes("medical") || t.includes("court") || t.includes("hospital")) return "hospital";
+  if (t.includes("medical") || t.includes("court") || t.includes("hospital") || t.includes("aiims")) return "hospital";
   if (t.includes("bus")) return "bus";
   if (t.includes("industrial")) return "factory";
-  if (t.includes("textile")) return "building";
-  if (t.includes("temple")) return "temple";
-  if (t.includes("ring road") || t.includes("nh-") || t.includes("highway")) return "road";
+  if (t.includes("textile") || t.includes("school") || t.includes("it towers") || t.includes("mind space") || t.includes("railway manufacturing")) return "building";
+  if (t.includes("temple") || t.includes("kasi") || t.includes("ytd")) return "temple";
+  if (t.includes("ring road") || t.includes("rrr") || t.includes("orr") || t.includes("nh-") || t.includes("highway")) return "road";
   if (t.includes("airport")) return "plane";
   return "location";
 };
