@@ -1,4 +1,5 @@
-import { Heading, Reveal, ParallaxImage } from "@/components/ui";
+import SafeImage from "@/components/SafeImage";
+import { LineHeading, ProgressList, Rise } from "@/components/enter";
 
 /**
  * Hyderabad–Warangal growth-corridor information.
@@ -38,39 +39,44 @@ const works = [
 
 export default function CorridorSection() {
   return (
-    <section id="corridor" className="scroll-mt-24 bg-sand py-14 md:py-24">
+    <section id="corridor" className="bg-sand py-14 md:py-24">
       <div className="container-x">
         <div className="max-w-2xl">
-          <Reveal>
+          <Rise>
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
               <span className="h-px w-10 bg-gold" /> Regional connectivity
             </p>
-          </Reveal>
-          <Heading text="Hyderabad – Warangal *Growth Corridor*" className="mt-4 text-[clamp(2.2rem,4.4vw,3.8rem)]" />
-          <Reveal delay={0.15} className="mt-4">
+          </Rise>
+          <LineHeading text="Hyderabad – Warangal *Growth Corridor*" className="mt-4 text-[clamp(2.2rem,4.4vw,3.8rem)]" />
+          <Rise delay={0.3} className="mt-4">
             <p className="text-lg text-stone">Exploring Telangana&rsquo;s evolving infrastructure and regional connectivity.</p>
-          </Reveal>
+          </Rise>
         </div>
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
-            <ParallaxImage
-              src="/images/highway-corridor.jpg"
-              alt="Aerial view of a divided highway crossing a grade-separated underpass, with a landscaped median"
-              sizes="(min-width:1024px) 50vw, 100vw"
-              className="aspect-[16/9] w-full rounded-2xl"
-              strength={3}
-            />
-            <p className="mt-2 text-xs text-stone">Illustrative highway photograph.</p>
+          <div className="min-w-0 lg:col-span-6">
+            {/* The frame matches the file's 1400x651 ratio, so nothing is cropped; the width cap keeps it at 2x on tablets. */}
+            <Rise className="max-w-[700px] lg:max-w-none">
+              <div className="relative aspect-[1400/651] overflow-hidden rounded-2xl bg-paper">
+                <SafeImage
+                  src="/images/highway-corridor.jpg"
+                  alt="Aerial view of a divided highway crossing a grade-separated underpass, with a landscaped median"
+                  fill
+                  sizes="(min-width:1280px) 560px, (min-width:1024px) 46vw, (min-width:768px) 700px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="mt-2 text-xs text-stone">Illustrative highway photograph.</p>
+            </Rise>
 
-            <Reveal delay={0.1} className="mt-6 flex flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-paper sm:flex-row">
-              <div className="sm:w-2/5">
-                <ParallaxImage
+            <Rise delay={0.1} className="mt-6 flex max-w-[700px] flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-paper sm:flex-row lg:max-w-none">
+              <div className="relative aspect-[4/3] w-full sm:aspect-auto sm:min-h-44 sm:w-2/5">
+                <SafeImage
                   src="/images/yadagirigutta-temple.jpg"
                   alt="Aerial view of the Yadagirigutta temple complex"
-                  sizes="(min-width:1024px) 20vw, 100vw"
-                  className="aspect-[4/3] h-full w-full"
-                  strength={2}
+                  fill
+                  sizes="(min-width:1024px) 340px, (min-width:640px) 340px, 100vw"
+                  className="object-cover"
                 />
               </div>
               <div className="p-5 sm:w-3/5 sm:py-6">
@@ -80,38 +86,42 @@ export default function CorridorSection() {
                   A well-known temple town in Yadadri Bhuvanagiri district, listed here as a regional landmark only.
                 </p>
               </div>
-            </Reveal>
+            </Rise>
           </div>
 
-          <div className="lg:col-span-6">
-            <ul className="divide-y divide-line border-y border-line">
-              {works.map((w, i) => (
-                <li key={w.title}>
-                <Reveal delay={i * 0.08} className="py-5">
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="display text-xl text-ink md:text-2xl">{w.title}</h3>
-                    <span className="shrink-0 rounded-full border border-gold/60 px-3 py-1 text-xs font-medium text-gold-deep">
+          <div className="min-w-0 lg:col-span-6">
+            <ProgressList className="divide-y divide-line border-y border-line">
+              {works.map((w) => (
+                <li key={w.title} className="py-5">
+                  <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:gap-4">
+                    <h3 className="corridor-title text-[1.4rem] md:text-[1.6rem]">{w.title}</h3>
+                    <span className="shrink-0 rounded-full border border-gold-deep bg-[#fce9ae] px-3 py-1 text-xs font-bold text-[#3d2c00]">
                       {w.progress}% physical progress
                     </span>
                   </div>
-                  <p className="mt-2 text-sm text-stone md:text-base">{w.detail}</p>
-                  {w.note && <p className="mt-1 text-sm text-gold-deep">{w.note}</p>}
-                </Reveal>
-              </li>
+                  <p className="mt-2 text-sm font-medium text-[#262626] md:text-base">{w.detail}</p>
+                  {w.note && <p className="mt-1 text-sm font-semibold text-[#5c4305]">{w.note}</p>}
+                  <div aria-hidden="true" className="mt-3 h-1 overflow-hidden rounded-full bg-[#e6d7ae]">
+                    {/* The outer span sets the percentage; the inner one is what fills on scroll. */}
+                    <span className="block h-full" style={{ width: `${w.progress}%` }}>
+                      <span data-bar className="block h-full origin-left rounded-full bg-gold-deep" />
+                    </span>
+                  </div>
+                </li>
               ))}
-            </ul>
+            </ProgressList>
 
-            <Reveal delay={0.2} className="mt-6 rounded-xl border border-line bg-paper p-5 text-sm text-stone">
+            <Rise className="mt-6 rounded-xl border border-line bg-paper p-5 text-sm text-stone">
               <p>
                 <span className="font-semibold text-ink">NH-163 and NH-163G are different roads.</span> NH-163G is a separate
                 greenfield highway (Mancherial – Warangal – Khammam – Vijayawada, part of the Nagpur – Vijayawada corridor) and is
                 listed separately in the same ministry reply.
               </p>
-            </Reveal>
+            </Rise>
           </div>
         </div>
 
-        <Reveal delay={0.1} className="mt-8 max-w-4xl space-y-2 text-xs leading-relaxed text-stone">
+        <Rise className="mt-8 max-w-4xl space-y-2 text-xs leading-relaxed text-stone">
           <p>
             Source: Ministry of Road Transport &amp; Highways, reply to Lok Sabha Unstarred Question No. 3357, answered 12 March
             2026 (Annexure-A,{" "}
@@ -133,7 +143,7 @@ export default function CorridorSection() {
             For information only. This is not a statement about any SH Infra project&rsquo;s distance from the corridor, and it
             does not promise appreciation or returns on any plot.
           </p>
-        </Reveal>
+        </Rise>
       </div>
     </section>
   );

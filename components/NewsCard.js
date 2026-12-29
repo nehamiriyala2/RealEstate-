@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import SafeImage from "@/components/SafeImage";
@@ -19,6 +20,20 @@ const today = () => new Date().toLocaleDateString("en-CA");
 export default function NewsCard() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const pathname = usePathname();
+  const [overCorridor, setOverCorridor] = useState(false);
+
+  // Step aside while the corridor section is on screen, so the card never covers the text it links to.
+  useEffect(() => {
+    const section = document.getElementById("corridor");
+    if (!section) return;
+    const io = new IntersectionObserver(([e]) => setOverCorridor(e.isIntersecting), { rootMargin: "0px 0px -35% 0px" });
+    io.observe(section);
+    return () => {
+      io.disconnect();
+      setOverCorridor(false);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -35,7 +50,7 @@ export default function NewsCard() {
 
   return (
     <AnimatePresence>
-      {open && (
+      {open && !overCorridor && (
         <motion.aside
           aria-labelledby="news-card-title"
           initial={{ opacity: 0, x: 48 }}

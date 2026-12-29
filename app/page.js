@@ -4,6 +4,7 @@ import HomeHero from "@/components/HomeHero";
 import PlotMap from "@/components/PlotMap";
 import FeaturedHeavenHills from "@/components/FeaturedHeavenHills";
 import CorridorSection from "@/components/CorridorSection";
+import NewsClippings from "@/components/NewsClippings";
 import OfficeSection from "@/components/OfficeSection";
 import ServicesShowcase from "@/components/ServicesShowcase";
 import ProjectCards from "@/components/ProjectCards";
@@ -17,6 +18,8 @@ export default function Home() {
       <HomeHero />
 
       <CorridorSection />
+
+      <NewsClippings />
 
       {/* Numbers: large count-up figures */}
       <section id="numbers" className="section-pad scroll-mt-24 bg-ivory">

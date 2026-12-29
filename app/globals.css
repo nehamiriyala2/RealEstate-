@@ -95,6 +95,23 @@ body {
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
+/* Corridor list headings: heavier and near-black (declared after .display, which is unlayered) */
+.corridor-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: #111;
+}
+
+/* Route fade in CSS, so the page is still visible if JavaScript never runs */
+@keyframes page-in {
+  from { opacity: 0; }
+}
+.page-in {
+  animation: page-in 0.5s var(--ease-out-expo);
+}
+
 /* Buttons: pill with an arrow disc that rotates, colour fill sweeps up on hover */
 .btn {
   position: relative;
