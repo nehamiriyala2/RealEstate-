@@ -3,6 +3,7 @@ import { images } from "@/lib/images";
 import HomeHero from "@/components/HomeHero";
 import PlotMap from "@/components/PlotMap";
 import FeaturedHeavenHills from "@/components/FeaturedHeavenHills";
+import CorridorSection from "@/components/CorridorSection";
 import OfficeSection from "@/components/OfficeSection";
 import ServicesShowcase from "@/components/ServicesShowcase";
 import ProjectCards from "@/components/ProjectCards";
@@ -14,6 +15,8 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+
+      <CorridorSection />
 
       {/* Numbers: large count-up figures */}
       <section id="numbers" className="section-pad scroll-mt-24 bg-ivory">
@@ -44,7 +47,7 @@ export default function Home() {
       <FeaturedHeavenHills />
 
       {/* About: portrait photograph sliding in from the left, with a floating stat card */}
-      <section className="section-pad bg-ivory">
+      <section className="section-pad overflow-x-clip bg-ivory">
         <div className="container-x grid items-center gap-16 lg:grid-cols-12 lg:gap-24">
           <div className="relative order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
             <SlideIn from="right" className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-sand lg:min-h-[70vh]">

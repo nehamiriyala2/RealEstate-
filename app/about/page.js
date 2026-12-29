@@ -32,8 +32,8 @@ export default function About() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <ParallaxImage
-              src="/office/office-02.jpg"
-              alt="A team member working at her desk in the SH Infra office"
+              src="/office/office-team.jpg"
+              alt="Team members working at their desks in the SH Infra office"
               sizes="(min-width:1024px) 40vw, 100vw"
               className="aspect-video w-full"
               strength={3}

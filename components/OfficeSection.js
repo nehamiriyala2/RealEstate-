@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Heading, Reveal, ParallaxImage } from "@/components/ui";
 
-/** The two supplied office photographs, shown at their true 16:9 ratio. */
+/** Office photographs, shown at their true 16:9 ratio. */
 export default function OfficeSection({ className = "" }) {
   return (
     <section className={`bg-ivory py-14 md:py-24 ${className}`}>
@@ -18,10 +18,10 @@ export default function OfficeSection({ className = "" }) {
           </Reveal>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
-          <ParallaxImage src="/office/office-01.jpg" alt="SH Infra reception with seating and glass partition" sizes="(min-width:1024px) 33vw, 100vw" className="aspect-video w-full" strength={3} />
-          <div className="sm:mt-12">
-            <ParallaxImage src="/office/office-02.jpg" alt="A team member working at her desk in the SH Infra office" sizes="(min-width:1024px) 33vw, 100vw" className="aspect-video w-full" strength={3} />
-          </div>
+          <ParallaxImage src="/office/office-entrance.jpg" alt="Frosted glass entrance doors of the SH Infra office with the company logo" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-video w-full" strength={3} />
+          <ParallaxImage src="/office/office-lounge.jpg" alt="SH Infra visitor lounge with sofa, potted palms and glass meeting rooms" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-video w-full" strength={3} />
+          <ParallaxImage src="/office/office-team.jpg" alt="Team members working at their desks in the SH Infra office" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-video w-full" strength={3} />
+          <ParallaxImage src="/office/office-corridor.jpg" alt="Glass-partitioned work cabins along the SH Infra office corridor" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-video w-full" strength={3} />
         </div>
       </div>
     </section>
