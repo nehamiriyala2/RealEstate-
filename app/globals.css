@@ -104,6 +104,13 @@ body {
   color: #111;
 }
 
+.place-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--color-ink);
+}
+
 /* Route fade in CSS, so the page is still visible if JavaScript never runs */
 @keyframes page-in {
   from { opacity: 0; }

@@ -8,8 +8,8 @@ import { LineHeading, Rise } from "@/components/enter";
 const clippings = [
   {
     src: "/news/andhra-jyothy-rrr-rail.png",
-    width: 864,
-    height: 1400,
+    width: 897,
+    height: 1453,
     title: "Rail line proposed alongside the Regional Ring Road",
     paper: "Andhra Jyothy",
     date: "21 Jul 2025",
